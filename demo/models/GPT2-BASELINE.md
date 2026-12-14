@@ -11,7 +11,14 @@ This is the exact **unmodified base weight file** pinned in the [Sophontic v1.0.
 | SHA-256 | `248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707` |
 | License and notice | [Modified MIT, OpenAI](GPT2-LICENSE); [attribution](../../ATTRIBUTION.md) |
 
-From the fork root:
+The fork mirrors the original binary in its [baseline release](https://github.com/techrote/GREASON124/releases/tag/gpt2-124m-baseline-607a30d), with the license and checksum. It is not stored in ordinary Git history. To use the mirror from the fork root:
+
+```sh
+gh release download gpt2-124m-baseline-607a30d -R techrote/GREASON124 --pattern gpt2-124m.safetensors --dir demo/models/weights
+python demo/models/fetch_gpt2_baseline.py --verify-only
+```
+
+To fetch directly from the source instead:
 
 ```sh
 python demo/models/fetch_gpt2_baseline.py
