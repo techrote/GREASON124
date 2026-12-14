@@ -1,8 +1,4 @@
-# Sophontic’s Geometric Reasoner (`124M`)
-
-**Julian D. Michels · Sophontic Inc. · 2026**
-
-This repository brings together the four components of **Sophontic’s Geometric Reasoner** (`124M`) study in one reproducible release:
+Greasoner124
 
 1. **The 14-Paper White Paper Series** ([`bookends/`](bookends), [`manuscripts/`](manuscripts), [`supplements/`](supplements)) — following the development of a `124M`-parameter continuous latent reasoner from its first phase-transition experiments through geometric crystallisation, dimensional revelation, developmental free-energy dynamics, nonlinear MLP readout liberation, open generation, context expansion, public benchmark protocols, and `QSD` oracle-driven staged internalisation.
 2. **Reproducible `124M` Counterfactual Demo & Checkpoints** ([`demo/`](demo/README.md)) — the recorded `3,000`-pair `MiniBench` evaluation (`3,000 / 3,000` strict counterfactual flips for Sophontic’s `124M` reasoner vs. `31 / 3,000` vanilla GPT-2, `739 / 3,000` CoT, and `1,814 / 3,000` Foundation COCONUT, alongside 10 frontier API models), zero-dependency verification (`python3 demo/evaluation/verify.py`), and downloadable `124M` inference checkpoints ([`demo/models/`](demo/models/README.md)).
