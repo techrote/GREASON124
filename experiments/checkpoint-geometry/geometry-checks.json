@@ -1,0 +1,69 @@
+{
+  "qk_ov_inner_product_matches_materialized_test": true,
+  "spectral_crosscheck": [
+    [
+      "blocks.3.attn.c_proj.weight",
+      {
+        "leading_sigma_approx": 1.777966022491455,
+        "top16_delta_energy_lower_estimate": 0.410234479102393,
+        "stable_rank_upper_estimate": 11.301998905651322
+      },
+      0.41628298360027133,
+      11.30185644476336
+    ],
+    [
+      "blocks.0.mlp.c_proj.weight",
+      {
+        "leading_sigma_approx": 2.507077693939209,
+        "top16_delta_energy_lower_estimate": 0.3186960692823619,
+        "stable_rank_upper_estimate": 18.442799237128558
+      },
+      0.3257614066010585,
+      18.44182762764363
+    ],
+    [
+      "blocks.11.attn.c_attn.weight",
+      {
+        "leading_sigma_approx": 2.2381746768951416,
+        "top16_delta_energy_lower_estimate": 0.3371287601307786,
+        "stable_rank_upper_estimate": 26.75675787591191
+      },
+      0.34140506989535985,
+      26.73131779470528
+    ]
+  ],
+  "qk_head_displacement_pearson_axes_sophontic_coconut_cot": [
+    [
+      1.0,
+      0.959139117634055,
+      0.9554655820214408
+    ],
+    [
+      0.9591391176340551,
+      1.0,
+      0.9842516249568091
+    ],
+    [
+      0.9554655820214408,
+      0.9842516249568091,
+      0.9999999999999999
+    ]
+  ],
+  "ov_head_displacement_pearson_axes_sophontic_coconut_cot": [
+    [
+      0.9999999999999999,
+      0.9270376578265448,
+      0.9320218068114022
+    ],
+    [
+      0.9270376578265448,
+      1.0,
+      0.985952680748037
+    ],
+    [
+      0.9320218068114023,
+      0.9859526807480369,
+      1.0
+    ]
+  ]
+}
