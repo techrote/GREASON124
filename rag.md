@@ -59,3 +59,8 @@
 | Did new capabilities survive demonstration removal? | #7, Paper 14 and supplement; compare no-scaffold transfer against anchor retention rather than using the released MiniBench score alone. |
 
 **Maintenance:** Add dated, linked evidence under the existing issue entry. Label new information **reported**, **source-checked** or **reproduced**, with commit/tag, data and weights identity, command/runtime, metrics and artifact links where applicable. Mark upstream closure separately from a verified fix in this fork. Do not mirror issue bodies, binaries or attachments into the fork.
+
+## Fork follow-up: realtime control
+
+- [Exact stock GPT-2 baseline, verified binary and fetch instructions](demo/models/GPT2-BASELINE.md).
+- [Realtime-control pilot and measured transfer results](https://github.com/techrote/GREASON124/tree/4e409680068476b61cd8eba7e4961118469b8098/experiments/realtime-control): both checkpoints, an oracle and a cheap control on paired routing, plus a headless Godot advice guard. This is a stand-alone prototype; neither game was changed.
