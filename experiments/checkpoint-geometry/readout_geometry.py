@@ -5,7 +5,9 @@ from pathlib import Path
 import numpy as np
 from safetensors import safe_open
 from weight_geometry import verify
-def cosine(a,b):return float((a@b)/(np.linalg.norm(a)*np.linalg.norm(b)))
+def cosine(a,b):
+    a,b=(x.astype(np.float64) for x in (a,b))
+    return float(np.clip((a@b)/(np.linalg.norm(a)*np.linalg.norm(b)),-1.,1.))
 def main():
     p=argparse.ArgumentParser();p.add_argument("--upstream",type=Path,required=True)
     p.add_argument("--directory",type=Path,default=Path("."));a=p.parse_args()
@@ -42,6 +44,7 @@ def main():
             cosines=(base@v)/(norms*mag)
             neighbors=np.argsort(-cosines,kind="stable")[:5]
             records[k]["special_tokens"][key]={"id":j,"norm":mag,"cosine_to_stock_initialization_token":cosine(v,base[init[0]]),
+                "relative_displacement_from_stock_initialization":float(np.linalg.norm(v-base[init[0]])/np.linalg.norm(base[init[0]])),
                 "nearest_base_rows":[{"id":int(x),"text":tok.decode([int(x)]),"cosine":float(cosines[x])} for x in neighbors]}
     keys=list(feedback)
     print(json.dumps({"stock_reference_init_token":init[0],"boolean_token_ids":[t,f],"records":records,
