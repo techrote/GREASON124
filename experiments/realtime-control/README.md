@@ -38,4 +38,4 @@ python gate_probe.py --pairs 8 --upstream /path/to/upstream-v1.0.0 --checkpoint 
 python gate_probe.py --pairs 8 --upstream /path/to/upstream-v1.0.0 --base-checkpoint /path/to/gpt2-124m.safetensors
 ```
 
-See [exact GPT-2 baseline](../../demo/models/GPT2-BASELINE.md) for the verified fetcher. The terminal-only LM projection and causal prefix reuse are possible follow-up speed controls, not tested improvements. Keep an unmodified runner as the parity reference before optimizing or quantizing.
+See [exact GPT-2 baseline](https://github.com/techrote/GREASON124/blob/925bb8c0ac6f60150fe71ceeed004c51ee4457a3/demo/models/GPT2-BASELINE.md) for the verified fetcher. The terminal-only LM projection and causal prefix reuse are possible follow-up speed controls, not tested improvements. Keep an unmodified runner as the parity reference before optimizing or quantizing.
