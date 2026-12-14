@@ -1,0 +1,45 @@
+name: Mirror exact vanilla GPT-2 baseline
+on:
+  push:
+    branches: [research/mirror-gpt2-baseline]
+    paths: [.github/workflows/mirror-gpt2-baseline.yml]
+permissions:
+  contents: write
+concurrency:
+  group: exact-gpt2-baseline-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.repository == 'techrote/GREASON124'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: techrote/GREASON124
+      TAG: gpt2-124m-baseline-607a30d
+      BASE: 925bb8c0ac6f60150fe71ceeed004c51ee4457a3
+      SHA: 248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707
+    steps:
+      - name: Verify original bytes and publish only the pinned comparison asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json tagName >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite.'
+            exit 1
+          fi
+          cd "$RUNNER_TEMP"
+          hf=https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e
+          curl --fail --show-error --silent --location --retry 2 --max-time 300 "$hf/model.safetensors?download=true" -o gpt2-124m.safetensors
+          echo "$SHA  gpt2-124m.safetensors" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          test "$(stat -c %s gpt2-124m.safetensors)" = 548105171
+          curl --fail --show-error --silent --location --max-time 45 "https://raw.githubusercontent.com/techrote/GREASON124/$BASE/demo/models/GPT2-LICENSE" -o GPT2-LICENSE.txt
+          test -s GPT2-LICENSE.txt
+          gh release create "$TAG" gpt2-124m.safetensors SHA256SUMS GPT2-LICENSE.txt \
+            --draft --target "$BASE" --latest=false --title 'Vanilla GPT-2 124M baseline (607a30d)' \
+            --notes 'Unmodified openai-community/gpt2 model.safetensors pinned by the Sophontic v1.0.0 model manifest. Modified MIT notice and SHA-256 receipt included. Not a GREASON124 fine-tune.'
+          id="$(gh release view "$TAG" --json databaseId --jq .databaseId)"
+          gh api "repos/$GH_REPO/releases/$id/assets" --jq '.[] | select(.name == "gpt2-124m.safetensors") | [.size,.digest,.state] | @tsv' > remote.txt
+          printf '548105171\tsha256:%s\tuploaded\n' "$SHA" | diff - remote.txt
+          gh release edit "$TAG" --draft=false --latest=false
