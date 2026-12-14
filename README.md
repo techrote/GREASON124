@@ -126,13 +126,3 @@ The collected edition opens with the [Foreword](bookends/foreword.md) and [Intro
   - [Original Commit Provenance & DigiCert RFC 3161 Timestamp](provenance/README.md)
 
 ---
-
-## Provenance, Licensing, & Patent Reservation
-
-GitHub’s activity log records versions of the first five papers in the working archive on **3 April 2026**; the [provenance record](provenance/README.md) lists the original commit IDs, server timestamps, and DigiCert RFC 3161 cryptographic timestamp verification commands.
-
-- **Manuscripts, documentation, schemas, and independently generated Sophontic benchmark examples:** Licensed under **CC-BY-4.0** (Section 2(b)(2): no patent or trademark rights licensed).
-- **Sophontic Python packages (`perturbation_paradigm`, `qsd_generators`), evaluation scripts, and released `124M` `.safetensors` checkpoints:** Licensed under the **BSD 3-Clause License with Explicit Patent Reservation** (all patent rights reserved to Sophontic Inc.; no patent license granted).
-- **Frozen Arena records.** Part III permits playback, independent verification and publication of aggregate results. Training use and standalone commercial redistribution require separate permission. [Recorded-data terms](LICENSE)
-- **Arena viewer source.** The Godot viewer retains its [MIT license](demo/arena/LICENSE).
-- **Upstream base models & external benchmark datasets:** Retain their respective upstream licenses and citations as documented in [`ATTRIBUTION.md`](ATTRIBUTION.md) and [`LICENSE`](LICENSE).
