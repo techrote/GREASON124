@@ -20,7 +20,8 @@ def run(a):
     model,tok,max_len=_load_model(a.sophontic,dev)
     positives=[]
     for r in frozen(a.upstream,2):
-        if "L1" in r["split"]: positives.append(r)
+        if r["split"].endswith("-L1"): positives.append(r)
+    assert len(positives)==8
     rows=positives+[r for r in factorial(2) if r["split"]=="test_a"]
     names=dict(model.named_parameters())
     ids=[int(_TRUE_TOKEN_ID),int(_FALSE_TOKEN_ID)]
@@ -60,7 +61,8 @@ def run(a):
             def data(v):
                 preds=(v>0).tolist()
                 info={}
-                for n,ix in (("frozen",list(range(8))),("structured",list(range(8,16)))):
+                for n,ix in (("frozen",[i for i,r in enumerate(rows) if r["split"].startswith("frozen-")]),
+                             ("structured",[i for i,r in enumerate(rows) if "cue" in r])):
                     info[n]={"correct":sum(preds[i]==bool(rows[i]["gold"]) for i in ix),"n":len(ix),
                              "margins":[round(float(v[i]),7) for i in ix]}
                 return info
