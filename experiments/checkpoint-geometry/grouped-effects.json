@@ -1,0 +1,86 @@
+{
+  "test_a": {
+    "proof": {
+      "groups": 12,
+      "mean": -0.025800712500000083,
+      "bootstrap95": [
+        -0.06459457291666705,
+        0.015056887708333178
+      ],
+      "two_sided_signflip_p": 0.2548828125,
+      "holm_p_over_both_splits_and_four_contrasts": 1.0
+    },
+    "cue": {
+      "groups": 12,
+      "mean": 0.7855649708333333,
+      "bootstrap95": [
+        0.13212510114583367,
+        1.4645399103124999
+      ],
+      "two_sided_signflip_p": 0.05419921875,
+      "holm_p_over_both_splits_and_four_contrasts": 0.27099609375
+    },
+    "proof_donor": {
+      "groups": 12,
+      "mean": -0.00017221874999987877,
+      "bootstrap95": [
+        -0.0008410336979165794,
+        0.0005058141666668873
+      ],
+      "two_sided_signflip_p": 0.64599609375,
+      "holm_p_over_both_splits_and_four_contrasts": 1.0
+    },
+    "cue_donor": {
+      "groups": 12,
+      "mean": 0.0018338729166667382,
+      "bootstrap95": [
+        0.0006653868750000524,
+        0.003003146770833372
+      ],
+      "two_sided_signflip_p": 0.013671875,
+      "holm_p_over_both_splits_and_four_contrasts": 0.08203125
+    }
+  },
+  "test_b": {
+    "proof": {
+      "groups": 12,
+      "mean": -0.07067576249999989,
+      "bootstrap95": [
+        -0.21174516552083322,
+        0.017136065937500354
+      ],
+      "two_sided_signflip_p": 0.36083984375,
+      "holm_p_over_both_splits_and_four_contrasts": 1.0
+    },
+    "cue": {
+      "groups": 12,
+      "mean": 1.7810076124999998,
+      "bootstrap95": [
+        0.940398182708333,
+        2.615885341041666
+      ],
+      "two_sided_signflip_p": 0.00341796875,
+      "holm_p_over_both_splits_and_four_contrasts": 0.02392578125
+    },
+    "proof_donor": {
+      "groups": 12,
+      "mean": -0.00017858333333335233,
+      "bootstrap95": [
+        -0.0004564566666666196,
+        9.471921874998576e-05
+      ],
+      "two_sided_signflip_p": 0.25830078125,
+      "holm_p_over_both_splits_and_four_contrasts": 1.0
+    },
+    "cue_donor": {
+      "groups": 12,
+      "mean": 0.0012218249999999358,
+      "bootstrap95": [
+        0.000737021874999907,
+        0.0017443512499999766
+      ],
+      "two_sided_signflip_p": 0.00048828125,
+      "holm_p_over_both_splits_and_four_contrasts": 0.00390625
+    }
+  }
+}
