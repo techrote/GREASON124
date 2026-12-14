@@ -103,7 +103,7 @@ def geometric_metrics(features, rows):
         ret["gold_cue_contrast_cosine"][str(i)]=norm_cos(direction_stats(x,None,"gold").mean(axis=0),direction_stats(x,None,"cue").mean(axis=0))
     return ret
 
-def infer(upstream, soph, stock, rows, batch_size, cohort_size):
+def infer(upstream, soph, stock, rows, batch_size, cohort_size, snapshot=None):
     from safetensors.numpy import load_file
     sys.path.insert(0,str(upstream/"demo/models/pytorch"))
     from holodiff.gpt2 import GPT2CoconutConfig,GPT2CoconutModel,_gpt2_state_dict
@@ -155,6 +155,14 @@ def infer(upstream, soph, stock, rows, batch_size, cohort_size):
     assert collected==expected,(collected,expected)
     reference=v5_chain_forward(sophmodel,b["input_ids"],latent_positions=b["latent_positions"],attention_mask=b["attention_mask"],k_steps=4)
     assert torch.allclose(reference.final_hidden,h,atol=3e-5,rtol=2e-5)
+    # Verify exact token identity before the costly passes. The public wrapper
+    # uses encode_question, not raw encode_plain (it adds prompt delimiters).
+    for start in range(0,len(rows),batch_size):
+        segment=rows[start:start+batch_size]
+        pre=make_batch([row["prompt"] for row in segment])
+        qlen=pre["latent_positions"][:,0]-1
+        assert all(pre["input_ids"][i,:qlen[i]].tolist()==tok.encode_question(row["prompt"])
+                   for i,row in enumerate(segment)), "Truncated or mismatched question prefix"
     # The frozen prefix position excludes all special latent markers.
     hist=[]
     for start in range(0,len(rows),batch_size):
@@ -186,6 +194,11 @@ def infer(upstream, soph, stock, rows, batch_size, cohort_size):
             outputs.append({**{k:v for k,v in r.items() if k!="prompt"},"greedy":tok.decode([int(greedy[i])]).strip(),
                 "sophontic_margins":{k:round(float(v[i]),7) for k,v in vals.items()}})
         print("Sophontic",start+len(seg),"/",len(rows),file=sys.stderr,flush=True)
+    # Save a local, non-published checkpoint for reproducibility/debugging.
+    # The final JSON contains summaries and margins; features stay on this host.
+    if snapshot is not None:
+        np.savez(snapshot,**{k:np.concatenate(v,axis=1) for k,v in feat.items() if v},feedback=np.concatenate(hist))
+        snapshot.with_suffix(".responses.json").write_text(json.dumps(outputs),encoding="utf-8")
     del sophmodel
     config=GPT2CoconutConfig(vocab_size=tok.n_vocab,max_seq_len=1024,n_layer=12,n_head=12,n_embd=768,layer_norm_epsilon=1e-5)
     stockmodel=GPT2CoconutModel(config,latent_token_id=tok.latent_token_id)
@@ -200,7 +213,7 @@ def infer(upstream, soph, stock, rows, batch_size, cohort_size):
         seg=rows[start:start+batch_size]; is_factor=start<cohort_size
         b=make_batch([r["prompt"] for r in seg])
         prefix=b["latent_positions"][:,0]-1
-        assert all(b["input_ids"][i,:prefix[i]].tolist()==tok.encode_plain(r["prompt"]) for i,r in enumerate(seg))
+        assert all(b["input_ids"][i,:prefix[i]].tolist()==tok.encode_question(r["prompt"]) for i,r in enumerate(seg))
         ids=b["input_ids"][:,:int(prefix.max())]
         am=(torch.arange(ids.shape[1])[None,:]<prefix[:,None]).long()
         mask=_build_v5_attention_mask(len(ids),ids.shape[1],attention_mask=am,device=dev)
@@ -251,7 +264,7 @@ def run(a):
     for i in range(0,len(f),4):
         h=[collections.Counter(enc.encode(r["prompt"])) for r in f[i:i+4]]
         assert all(x==h[0] for x in h),f[i]["id"]
-    feat,states,out=infer(a.upstream.resolve(),a.sophontic,a.stock,rows,a.batch,len(f))
+    feat,states,out=infer(a.upstream.resolve(),a.sophontic,a.stock,rows,a.batch,len(f),a.snapshot)
     ckas={}
     for split in ("train","test_a","test_b"):
         mask=np.array([r["split"]==split for r in f])
@@ -270,6 +283,7 @@ def main():
     p.add_argument("--frozen-pairs",type=int,default=4)
     p.add_argument("--batch",type=int,default=8)
     p.add_argument("--threads",type=int,default=4)
+    p.add_argument("--snapshot",type=Path,help="Optional local feature checkpoint (.npz); do not commit")
     run(p.parse_args())
 if __name__=="__main__":
     main()
