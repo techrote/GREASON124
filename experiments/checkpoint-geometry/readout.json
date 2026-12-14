@@ -1,0 +1,348 @@
+{
+  "stock_reference_init_token": 16791,
+  "boolean_token_ids": [
+    17821,
+    25101
+  ],
+  "records": {
+    "sophontic": {
+      "boolean_output_direction_norm": 2.768920421600342,
+      "stock_boolean_direction_norm": 2.758779287338257,
+      "boolean_output_direction_cosine_to_stock": 0.9789692163467407,
+      "boolean_output_direction_relative_displacement": 0.2054985612630844,
+      "boolean_input_direction_cosine_to_stock": 0.9987481832504272,
+      "special_tokens": {
+        "start": {
+          "id": 50257,
+          "norm": 4.113842964172363,
+          "cosine_to_stock_initialization_token": 0.9992302060127258,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 0.9992303252220154
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6780372262001038
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5100436210632324
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.49879759550094604
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.49598580598831177
+            }
+          ]
+        },
+        "latent": {
+          "id": 50258,
+          "norm": 4.085666656494141,
+          "cosine_to_stock_initialization_token": 0.9999998807907104,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 1.0
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6785888075828552
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5096210837364197
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5009907484054565
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.4963998794555664
+            }
+          ]
+        },
+        "end": {
+          "id": 50259,
+          "norm": 4.107546806335449,
+          "cosine_to_stock_initialization_token": 0.9984572529792786,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 0.998457133769989
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6767230033874512
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5090250968933105
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5062907934188843
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.49806565046310425
+            }
+          ]
+        }
+      }
+    },
+    "coconut": {
+      "boolean_output_direction_norm": 2.692521810531616,
+      "stock_boolean_direction_norm": 2.758779287338257,
+      "boolean_output_direction_cosine_to_stock": 0.9986677765846252,
+      "boolean_output_direction_relative_displacement": 0.056366484612226486,
+      "boolean_input_direction_cosine_to_stock": 1.0,
+      "special_tokens": {
+        "start": {
+          "id": 50257,
+          "norm": 4.104316711425781,
+          "cosine_to_stock_initialization_token": 0.9994779825210571,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 0.9994779825210571
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6802988052368164
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5138765573501587
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5024151802062988
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.498869925737381
+            }
+          ]
+        },
+        "latent": {
+          "id": 50258,
+          "norm": 4.100213050842285,
+          "cosine_to_stock_initialization_token": 0.9999998807907104,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 0.9999998807907104
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6785886287689209
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5096248984336853
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5009937882423401
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.4964045584201813
+            }
+          ]
+        },
+        "end": {
+          "id": 50259,
+          "norm": 4.101190567016602,
+          "cosine_to_stock_initialization_token": 0.9995641708374023,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 0.9995641708374023
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6780337691307068
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.511067271232605
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5005563497543335
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.4956675171852112
+            }
+          ]
+        }
+      }
+    },
+    "cot": {
+      "boolean_output_direction_norm": 2.676987409591675,
+      "stock_boolean_direction_norm": 2.758779287338257,
+      "boolean_output_direction_cosine_to_stock": 0.9981446862220764,
+      "boolean_output_direction_relative_displacement": 0.06693030148744583,
+      "boolean_input_direction_cosine_to_stock": 0.9999999403953552,
+      "special_tokens": {
+        "start": {
+          "id": 50257,
+          "norm": 4.0949273109436035,
+          "cosine_to_stock_initialization_token": 0.9988709688186646,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 0.9988709688186646
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6809887886047363
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5164853930473328
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5053914189338684
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.5009546875953674
+            }
+          ]
+        },
+        "latent": {
+          "id": 50258,
+          "norm": 4.085666656494141,
+          "cosine_to_stock_initialization_token": 0.9999998807907104,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 1.0
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6785888075828552
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5096210837364197
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5009907484054565
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.4963998794555664
+            }
+          ]
+        },
+        "end": {
+          "id": 50259,
+          "norm": 4.109938144683838,
+          "cosine_to_stock_initialization_token": 0.9987688660621643,
+          "nearest_base_rows": [
+            {
+              "id": 16791,
+              "text": "<<",
+              "cosine": 0.9987687468528748
+            },
+            {
+              "id": 9959,
+              "text": " <<",
+              "cosine": 0.6788299679756165
+            },
+            {
+              "id": 27,
+              "text": "<",
+              "cosine": 0.5163771510124207
+            },
+            {
+              "id": 16471,
+              "text": ">>>>",
+              "cosine": 0.5036913752555847
+            },
+            {
+              "id": 27007,
+              "text": "{{",
+              "cosine": 0.5004705190658569
+            }
+          ]
+        }
+      }
+    }
+  },
+  "learned_latent_placeholder_cosine": {
+    "models": [
+      "sophontic",
+      "coconut",
+      "cot"
+    ],
+    "matrix": [
+      [
+        0.9999998807907104,
+        0.9999998807907104,
+        0.9999998807907104
+      ],
+      [
+        0.9999998807907104,
+        1.0000001192092896,
+        0.9999998807907104
+      ],
+      [
+        0.9999998807907104,
+        0.9999998807907104,
+        0.9999998807907104
+      ]
+    ]
+  }
+}
