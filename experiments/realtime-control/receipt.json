@@ -1,0 +1,516 @@
+{
+  "base-d4": {
+    "depth": 4,
+    "flat_first_hop": {
+      "correct": 12,
+      "decisions": 24,
+      "holds": 4,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0005,
+      "p95_ms": 0.0007,
+      "strict_flips": 0
+    },
+    "fresh_minibench": {
+      "answers": 24,
+      "correct": 12,
+      "witnesses": [
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 157.288,
+          "pair_id": "minibench-l1-c1-flip-eval-co-c1-0005",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 147.785,
+          "pair_id": "minibench-l1-c1-flip-eval-co-c1-0005",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 155.595,
+          "pair_id": "minibench-l1-c2-flip-eval-co-c2-0017",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 155.591,
+          "pair_id": "minibench-l1-c2-flip-eval-co-c2-0017",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 114.304,
+          "pair_id": "minibench-l1-c4-flip-eval-co-c4-0014",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 111.59,
+          "pair_id": "minibench-l1-c4-flip-eval-co-c4-0014",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 183.694,
+          "pair_id": "minibench-l1-d1-flip-eval-di-d1-0004-a",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 188.955,
+          "pair_id": "minibench-l1-d1-flip-eval-di-d1-0004-a",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 252.064,
+          "pair_id": "minibench-l1-d2-flip-eval-di-d2-0001",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 241.18,
+          "pair_id": "minibench-l1-d2-flip-eval-di-d2-0001",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 153.399,
+          "pair_id": "minibench-l1-d3-flip-eval-di-d3-0096",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 158.417,
+          "pair_id": "minibench-l1-d3-flip-eval-di-d3-0096",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 949.234,
+          "pair_id": "minibench-l10-c1-flip-eval-co-c1-0006",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 909.588,
+          "pair_id": "minibench-l10-c1-flip-eval-co-c1-0006",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 1039.064,
+          "pair_id": "minibench-l10-c2-flip-eval-co-c2-0021",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 1280.219,
+          "pair_id": "minibench-l10-c2-flip-eval-co-c2-0021",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 490.641,
+          "pair_id": "minibench-l10-c4-flip-eval-co-c4-0013",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 450.789,
+          "pair_id": "minibench-l10-c4-flip-eval-co-c4-0013",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 1759.035,
+          "pair_id": "minibench-l10-d1-flip-eval-di-d1-0001-a",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 2062.932,
+          "pair_id": "minibench-l10-d1-flip-eval-di-d1-0001-a",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 1182.313,
+          "pair_id": "minibench-l10-d2-flip-eval-di-d2-0002",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 1015.41,
+          "pair_id": "minibench-l10-d2-flip-eval-di-d2-0002",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 2152.771,
+          "pair_id": "minibench-l10-d3-flip-eval-di-d3-0031",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "false",
+          "ms": 2495.957,
+          "pair_id": "minibench-l10-d3-flip-eval-di-d3-0031",
+          "side": "perturbed"
+        }
+      ]
+    },
+    "groups": 8,
+    "model_load_s": 2.494,
+    "model_threads": 2,
+    "readout": "Upstream GPT-2 format rescue; constrained to True/False",
+    "seed": 124,
+    "topology_oracle": {
+      "correct": 24,
+      "decisions": 24,
+      "holds": 8,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0006,
+      "p95_ms": 0.0007,
+      "strict_flips": 8
+    },
+    "torch": "2.12.0+cpu",
+    "vanilla_gpt2_membership": {
+      "correct": 12,
+      "decisions": 24,
+      "holds": 4,
+      "invalid": 0,
+      "over_50ms": 24,
+      "p50_ms": 199.8556,
+      "p95_ms": 247.7179,
+      "strict_flips": 0
+    },
+    "vanilla_gpt2_signed": {
+      "correct": 12,
+      "decisions": 24,
+      "holds": 4,
+      "invalid": 0,
+      "over_50ms": 24,
+      "p50_ms": 222.592,
+      "p95_ms": 280.1317,
+      "strict_flips": 0
+    },
+    "workload": "synthetic static routing; not game ticks"
+  },
+  "baseline-d4": {
+    "depth": 4,
+    "flat_first_hop": {
+      "correct": 96,
+      "decisions": 192,
+      "holds": 32,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0004,
+      "p95_ms": 0.0006,
+      "strict_flips": 0
+    },
+    "groups": 64,
+    "seed": 124,
+    "topology_oracle": {
+      "correct": 192,
+      "decisions": 192,
+      "holds": 64,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0006,
+      "p95_ms": 0.0007,
+      "strict_flips": 64
+    },
+    "workload": "synthetic static routing; not game ticks"
+  },
+  "baseline-d6": {
+    "depth": 6,
+    "flat_first_hop": {
+      "correct": 96,
+      "decisions": 192,
+      "holds": 32,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0006,
+      "p95_ms": 0.0011,
+      "strict_flips": 0
+    },
+    "groups": 64,
+    "seed": 125,
+    "topology_oracle": {
+      "correct": 192,
+      "decisions": 192,
+      "holds": 64,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0008,
+      "p95_ms": 0.0014,
+      "strict_flips": 64
+    },
+    "workload": "synthetic static routing; not game ticks"
+  },
+  "environment": {
+    "cpu": "AMD EPYC 9V74 (cloud slice, not exclusive)",
+    "gpt2_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+    "python": "3.12.16",
+    "pytorch": "2.12.0+cpu",
+    "reference": "SophonticAI/Geometric-Reasoner-124M v1.0.0 7dd05721ea53f70b3c59e8a6bd9289398d2b426e",
+    "sophontic_sha256": "07ec2e4489b3bfdfaf5aa19e5b39221908ae73eae186ea2b7148fb35c78ce843",
+    "threads": 2
+  },
+  "godot_guard": {
+    "checks": 10,
+    "engine": "4.7.2.stable",
+    "failures": 0
+  },
+  "pilot-d4": {
+    "depth": 4,
+    "flat_first_hop": {
+      "correct": 12,
+      "decisions": 24,
+      "holds": 4,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0004,
+      "p95_ms": 0.0007,
+      "strict_flips": 0
+    },
+    "fresh_minibench": {
+      "answers": 24,
+      "correct": 24,
+      "witnesses": [
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 778.014,
+          "pair_id": "minibench-l1-c1-flip-eval-co-c1-0005",
+          "side": "original"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 697.107,
+          "pair_id": "minibench-l1-c1-flip-eval-co-c1-0005",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 671.612,
+          "pair_id": "minibench-l1-c2-flip-eval-co-c2-0017",
+          "side": "original"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 831.84,
+          "pair_id": "minibench-l1-c2-flip-eval-co-c2-0017",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 582.488,
+          "pair_id": "minibench-l1-c4-flip-eval-co-c4-0014",
+          "side": "original"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 552.806,
+          "pair_id": "minibench-l1-c4-flip-eval-co-c4-0014",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 884.183,
+          "pair_id": "minibench-l1-d1-flip-eval-di-d1-0004-a",
+          "side": "original"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 735.262,
+          "pair_id": "minibench-l1-d1-flip-eval-di-d1-0004-a",
+          "side": "perturbed"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 944.095,
+          "pair_id": "minibench-l1-d2-flip-eval-di-d2-0001",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 888.822,
+          "pair_id": "minibench-l1-d2-flip-eval-di-d2-0001",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 674.955,
+          "pair_id": "minibench-l1-d3-flip-eval-di-d3-0096",
+          "side": "original"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 714.972,
+          "pair_id": "minibench-l1-d3-flip-eval-di-d3-0096",
+          "side": "perturbed"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 3486.311,
+          "pair_id": "minibench-l10-c1-flip-eval-co-c1-0006",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 3176.3,
+          "pair_id": "minibench-l10-c1-flip-eval-co-c1-0006",
+          "side": "perturbed"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 3789.791,
+          "pair_id": "minibench-l10-c2-flip-eval-co-c2-0021",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 4014.718,
+          "pair_id": "minibench-l10-c2-flip-eval-co-c2-0021",
+          "side": "perturbed"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 1535.268,
+          "pair_id": "minibench-l10-c4-flip-eval-co-c4-0013",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 1662.181,
+          "pair_id": "minibench-l10-c4-flip-eval-co-c4-0013",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 6403.143,
+          "pair_id": "minibench-l10-d1-flip-eval-di-d1-0001-a",
+          "side": "original"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 6037.059,
+          "pair_id": "minibench-l10-d1-flip-eval-di-d1-0001-a",
+          "side": "perturbed"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 3840.435,
+          "pair_id": "minibench-l10-d2-flip-eval-di-d2-0002",
+          "side": "original"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 3896.154,
+          "pair_id": "minibench-l10-d2-flip-eval-di-d2-0002",
+          "side": "perturbed"
+        },
+        {
+          "actual": "true",
+          "expected": "true",
+          "ms": 7812.801,
+          "pair_id": "minibench-l10-d3-flip-eval-di-d3-0031",
+          "side": "original"
+        },
+        {
+          "actual": "false",
+          "expected": "false",
+          "ms": 8256.909,
+          "pair_id": "minibench-l10-d3-flip-eval-di-d3-0031",
+          "side": "perturbed"
+        }
+      ]
+    },
+    "groups": 8,
+    "model_load_s": 21.577,
+    "model_threads": 2,
+    "readout": "Released latent inference; unrestricted answer token",
+    "seed": 124,
+    "sophontic_membership": {
+      "correct": 12,
+      "decisions": 24,
+      "holds": 4,
+      "invalid": 0,
+      "over_50ms": 24,
+      "p50_ms": 850.2325,
+      "p95_ms": 1025.5558,
+      "strict_flips": 0
+    },
+    "sophontic_signed": {
+      "correct": 12,
+      "decisions": 24,
+      "holds": 4,
+      "invalid": 0,
+      "over_50ms": 24,
+      "p50_ms": 1086.6809,
+      "p95_ms": 1310.7497,
+      "strict_flips": 0
+    },
+    "topology_oracle": {
+      "correct": 24,
+      "decisions": 24,
+      "holds": 8,
+      "invalid": 0,
+      "over_50ms": 0,
+      "p50_ms": 0.0005,
+      "p95_ms": 0.0007,
+      "strict_flips": 8
+    },
+    "torch": "2.12.0+cpu",
+    "workload": "synthetic static routing; not game ticks"
+  }
+}
