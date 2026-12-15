@@ -1,0 +1,17 @@
+name: Coherent chain review interface contracts
+on:
+  push:
+    branches: [research/lfm-endpoint-transfer]
+    paths: ['.github/workflows/lfm-chain-review.yml','experiments/perturbation-riddle-lab/chain_review.py']
+permissions:
+  contents: read
+jobs:
+  graph-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify contradiction witnesses and bounded chain outputs
+        run: |
+          python3 experiments/perturbation-riddle-lab/test_chain_authority.py
+          python3 experiments/perturbation-riddle-lab/chain_review.py
