@@ -1,0 +1,53 @@
+name: Sprocket riddle voice draft
+on:
+  push:
+    branches: [research/sprocket-riddle-editorial]
+    paths: ['.github/workflows/sprocket-riddle-editorial.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin runtime and model, then draft atmosphere only
+        run: |
+          set -euo pipefail
+          mkdir -p results /tmp/sprocket-runtime
+          curl -fsSL --retry 3 'https://github.com/ggml-org/llama.cpp/releases/download/b11852/llama-b11852-bin-ubuntu-x64.tar.gz' -o /tmp/llama.tar.gz
+          echo '6ec84fd5ddf5bee393d27384b9b6acb19a35cbac71b0d22b4d73fc727363fcca  /tmp/llama.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/llama.tar.gz -C /tmp/sprocket-runtime
+          curl -fsSL --retry 3 'https://huggingface.co/kandivault/sprocket-500m/resolve/eb157d4ddddc4619e661d4a2426bb2dd000fc668/sprocket-500m-chat-q4_k_m.gguf?download=true' -o /tmp/sprocket.gguf
+          echo 'edc2ac323a2513fa6f8e3e54adf120243de0f7a6b8cc11b349b3e6ad61494a09  /tmp/sprocket.gguf' | sha256sum -c -
+          bin="$(find /tmp/sprocket-runtime -type f -name llama-server -print -quit)"
+          test -n "$bin"
+          export LD_LIBRARY_PATH="$(dirname "$bin"):${LD_LIBRARY_PATH:-}"
+          "$bin" -m /tmp/sprocket.gguf --host 127.0.0.1 --port 8094 -t 4 -c 2048 -ngl 0 >results/server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for n in $(seq 1 80); do curl -fsS http://127.0.0.1:8094/health >/dev/null 2>&1 && break; sleep 1; done
+          python - <<'PY'
+          import json, urllib.request
+          from pathlib import Path
+          tasks={
+           "opening":"Write two short atmospheric lines for a comic haunted theatre mystery. Narrator is a tiny cyber-mechanic goblin who calls the stage machinery dishonest. A ghost recently took a shift as the lighting technician. Concrete imagery, no routes, directions, timestamps, clues or answers. Only the two lines.",
+           "red_herring":"Write one short comic line by a cyber-mechanic goblin talking to a broken stage kettle in a haunted theatre. The line will be an untrusted aside, not puzzle evidence. No claims about where anyone went or what happened first. Only one line."
+          }
+          for i,(name,prompt) in enumerate(tasks.items(),73):
+              payload=dict(messages=[dict(role="user",content=prompt)],temperature=.78,top_p=.9,seed=i,max_tokens=100)
+              http=urllib.request.Request("http://127.0.0.1:8094/v1/chat/completions",
+                                         data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+              result=json.load(urllib.request.urlopen(http,timeout=45))
+              line=result["choices"][0]["message"]["content"].strip()
+              if not line:raise ValueError("empty draft")
+              Path(f"results/{name}.json").write_text(json.dumps(dict(request=payload,response=result),indent=2)+"\n")
+              print(json.dumps(dict(name=name,raw=line)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sprocket-riddle-raw-drafts
+          path: results/
+          if-no-files-found: warn
