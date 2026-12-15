@@ -1,0 +1,40 @@
+name: LFM MoE architecture and resource preflight
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-reap.yml','experiments/lfm-moe-reap-order/lfm_smoke.py','experiments/lfm-moe-reap-order/lfm_hooks.py']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: experiments/lfm-moe-reap-order
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record real runner capacity and publisher checkpoint identity
+        run: |
+          free -h
+          df -h .
+          curl --fail --retry 2 --max-time 20 -sSL https://huggingface.co/api/models/LiquidAI/LFM2.5-8B-A1B-Base/revision/6cfb83b04b0f0f12a64cb38ab553275d3ffe95d8 > publisher.json
+          python -c 'import json; d=json.load(open("publisher.json")); assert d["sha"]=="6cfb83b04b0f0f12a64cb38ab553275d3ffe95d8"; print(d["safetensors"],d["cardData"].get("license"))'
+      - run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+      - run: |
+          python reap_kernel.py > trained-toy.json
+          set -o pipefail
+          OMP_NUM_THREADS=2 python lfm_smoke.py | tee architecture-smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reap-preflight
+          path: |
+            experiments/lfm-moe-reap-order/publisher.json
+            experiments/lfm-moe-reap-order/trained-toy.json
+            experiments/lfm-moe-reap-order/architecture-smoke.json
