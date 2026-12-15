@@ -14,6 +14,30 @@ jobs:
       - run: |
           mkdir -p results
           python3 experiments/perturbation-riddle-lab/route_certificate.py --out results/route-certificates.json
+      - name: Confirm structured JSON CLI and refusal witness
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          cmd=[sys.executable,"experiments/perturbation-riddle-lab/route_certificate.py","--facts"]
+          data={"origin":"gate","terminals":["dock","yard"],"edges":[["gate","bridge"],["gate","stairs"],["bridge","dock"],["stairs","dock"]]}
+          for k,expect in (("both_to_dock","certified"),("path_to_yard","ambiguous"),("hole_in_evidence","dead_end")):
+              name=pathlib.Path(f"results/{k}.json")
+              name.write_text(json.dumps(data))
+              p=subprocess.run(cmd+[str(name)],check=True,capture_output=True,text=True)
+              result=json.loads(p.stdout)
+              assert result["status"]==expect,(k,result)
+              assert result["endpoint"]==("dock" if expect=="certified" else None)
+              pathlib.Path(f"results/{k}-witness.json").write_text(p.stdout)
+              if expect=="certified":data["edges"][-1][-1]="yard"
+              elif expect=="ambiguous":data["edges"].pop()
+          data["edges"].append(["bridge"])
+          name.write_text(json.dumps(data))
+          p=subprocess.run(cmd+[str(name)],capture_output=True,text=True)
+          assert p.returncode==2 and "edges must be" in p.stderr
+          name.write_text(json.dumps({"origin":"gate","terminals":["dock"],"edges":[["gate","dock"],["gate","yard"]]}))
+          p=subprocess.run(cmd+[str(name),"--edges","1"],check=True,capture_output=True,text=True)
+          assert json.loads(p.stdout)["status"]=="budget"
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: branching-route-audit
