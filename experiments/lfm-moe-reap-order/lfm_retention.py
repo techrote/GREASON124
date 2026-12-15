@@ -56,6 +56,7 @@ def main():
     m.requires_grad_(False)
     for block in blocks(m)[-2:]:block.gate.weight.requires_grad_(True)
     for t in m.model.embedding_norm.parameters():t.requires_grad_(True)
+    print(json.dumps({"loaded":REPO,"revision":REV,"arm":args.arm}),flush=True)
     start=time.monotonic()
     def score(rows):
         ids=[]; spans=[]
@@ -122,8 +123,9 @@ def main():
     with torch.inference_mode():
         for k,rows in cases(args.eval_seed).items():
             observations=[]
-            for i in range(0,len(rows),4):
-                chunk=rows[i:i+4];t=time.perf_counter()
+            print(json.dumps({"scoring":k,"count":len(rows)}),flush=True)
+            for i in range(0,len(rows),2):
+                chunk=rows[i:i+2];t=time.perf_counter()
                 scores=score(chunk).tolist()
                 span=(time.perf_counter()-t)/len(chunk)
                 for row,s in zip(chunk,scores):
@@ -133,6 +135,9 @@ def main():
             paired=None if k=="one_digit_addition" else sum(x["correct"] and y["correct"] for x,y in zip(observations[::2],observations[1::2]))
             count=sum(o["correct"] for o in observations)
             summaries[k]=dict(correct=count,total=len(observations),paired=paired,passes_stock_gate=count/len(observations)>=.75,observations=observations)
+            args.out.parent.mkdir(exist_ok=True,parents=True)
+            args.out.with_suffix(".partial.json").write_text(json.dumps(summaries,indent=2)+"\n")
+            print(json.dumps({"finished":k,"correct":count,"total":len(observations),"paired":paired}),flush=True)
     args.out.parent.mkdir(exist_ok=True,parents=True)
     result=dict(model=REPO,revision=REV,arm=args.arm,drop=args.drop,
                 train_steps=train_steps,seed=args.eval_seed,active_top_k=m.config.num_experts_per_tok,
