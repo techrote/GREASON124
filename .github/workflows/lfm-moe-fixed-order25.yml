@@ -1,0 +1,46 @@
+name: LFM real 25 percent fixed-mask order diagnostic
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-fixed-order25.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixed-mask-order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Real frozen mask, same seed and target; distinguish source trust from direction
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          f=experiments/lfm-moe-reap-order/lfm_router_application.py
+          for arm in prune_only prune_train train_prune_fixed; do
+            /usr/bin/time -v -o "results/$arm-resource.txt" python -u "$f" --tune router --arm "$arm" --drop .25 --seed 23 --n 1 --steps 24 --out "results/$arm.json"
+            python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k:d[k] for k in ("arm","base_params","current_params","facts","results","train_losses","tuned_parameter_count","unique_clause_latency_s")},indent=2))' "results/$arm.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(Path(f'results/{a}.json').read_text()) for a in ('prune_only','prune_train','train_prune_fixed')]
+          assert rows[0]['masks']==rows[1]['masks']==rows[2]['masks'],'wrong experimental comparison: masks differ'
+          assert len({r['current_params'] for r in rows})==1,'wrong experimental comparison: parameters differ'
+          print('Verified identical retained expert IDs; results are clause diagnostics, not route-retention evidence.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-moe-fixed-order25
+          path: results
