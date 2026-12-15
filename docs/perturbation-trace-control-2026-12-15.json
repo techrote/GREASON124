@@ -1,0 +1,421 @@
+{
+  "source": "075c3c9204ff5f75bc849be6b4d45e8d877e4773",
+  "actions_run": 49428866747,
+  "artifact": {
+    "id": 16827164516,
+    "name": "trace-control-summary",
+    "size_in_bytes": 3465,
+    "url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16827164516",
+    "archive_download_url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16827164516/zip",
+    "expired": false,
+    "created_at": "2026-12-15T00:26:00Z",
+    "expires_at": "2027-03-15T00:25:15Z",
+    "updated_at": "2026-12-15T00:26:00Z",
+    "digest": "sha256:d51fbc80309dd527dc929a2f4700e48cb2debf41053ab81ef72928cb21ca8acc",
+    "workflow_run": {
+      "id": 49428866747,
+      "repository_id": 1497018897,
+      "head_repository_id": 1497018897,
+      "head_branch": "research/perturbation-trace-control",
+      "head_sha": "075c3c9204ff5f75bc849be6b4d45e8d877e4773"
+    }
+  },
+  "rows": [
+    {
+      "seed": 123,
+      "arm": "untrained",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          0.3229166567325592,
+          0.6979166865348816,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.4114583432674408,
+        "clean_strict_flips": 3,
+        "donor_patch_correct": 79,
+        "donor_patch_eligible_cases": 6,
+        "donor_patch_transferred_on_eligible_cases": 6,
+        "start_state_only_case_accuracy": 0.2708333432674408,
+        "zero_state_case_accuracy": 0.2708333432674408,
+        "unrelated_patch_case_accuracy": 0.2395833283662796
+      }
+    },
+    {
+      "seed": 123,
+      "arm": "answer",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          0.90625,
+          0.9166666865348816,
+          0.9270833134651184,
+          0.9791666865348816
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.4947916567325592,
+        "clean_strict_flips": 3,
+        "donor_patch_correct": 95,
+        "donor_patch_eligible_cases": 6,
+        "donor_patch_transferred_on_eligible_cases": 6,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.3229166567325592
+      }
+    },
+    {
+      "seed": 123,
+      "arm": "paired",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          0.9166666865348816,
+          0.9479166865348816,
+          0.9270833134651184,
+          0.9791666865348816
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.4791666567325592,
+        "clean_strict_flips": 4,
+        "donor_patch_correct": 92,
+        "donor_patch_eligible_cases": 8,
+        "donor_patch_transferred_on_eligible_cases": 8,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.3125
+      }
+    },
+    {
+      "seed": 123,
+      "arm": "trace_paired",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 1,
+        "clean_strict_flips": 96,
+        "donor_patch_correct": 192,
+        "donor_patch_eligible_cases": 192,
+        "donor_patch_transferred_on_eligible_cases": 192,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.265625
+      }
+    },
+    {
+      "seed": 124,
+      "arm": "untrained",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          0.3229166567325592,
+          0.6979166865348816,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.4270833432674408,
+        "clean_strict_flips": 5,
+        "donor_patch_correct": 82,
+        "donor_patch_eligible_cases": 10,
+        "donor_patch_transferred_on_eligible_cases": 10,
+        "start_state_only_case_accuracy": 0.2708333432674408,
+        "zero_state_case_accuracy": 0.2708333432674408,
+        "unrelated_patch_case_accuracy": 0.2552083432674408
+      }
+    },
+    {
+      "seed": 124,
+      "arm": "answer",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          0.875,
+          0.875,
+          0.9479166865348816,
+          0.9895833134651184
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.5,
+        "clean_strict_flips": 4,
+        "donor_patch_correct": 96,
+        "donor_patch_eligible_cases": 8,
+        "donor_patch_transferred_on_eligible_cases": 8,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.3020833432674408
+      }
+    },
+    {
+      "seed": 124,
+      "arm": "paired",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          0.90625,
+          0.90625,
+          0.9479166865348816,
+          0.9895833134651184
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.4895833432674408,
+        "clean_strict_flips": 1,
+        "donor_patch_correct": 94,
+        "donor_patch_eligible_cases": 2,
+        "donor_patch_transferred_on_eligible_cases": 2,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.3125
+      }
+    },
+    {
+      "seed": 124,
+      "arm": "trace_paired",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 1,
+        "clean_strict_flips": 96,
+        "donor_patch_correct": 192,
+        "donor_patch_eligible_cases": 192,
+        "donor_patch_transferred_on_eligible_cases": 192,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.2708333432674408
+      }
+    },
+    {
+      "seed": 125,
+      "arm": "untrained",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          0.3229166567325592,
+          0.6979166865348816,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.3697916567325592,
+        "clean_strict_flips": 1,
+        "donor_patch_correct": 71,
+        "donor_patch_eligible_cases": 2,
+        "donor_patch_transferred_on_eligible_cases": 2,
+        "start_state_only_case_accuracy": 0.2708333432674408,
+        "zero_state_case_accuracy": 0.2708333432674408,
+        "unrelated_patch_case_accuracy": 0.234375
+      }
+    },
+    {
+      "seed": 125,
+      "arm": "answer",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          0.9583333134651184,
+          0.8958333134651184,
+          0.9375,
+          0.96875
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.4791666567325592,
+        "clean_strict_flips": 2,
+        "donor_patch_correct": 92,
+        "donor_patch_eligible_cases": 4,
+        "donor_patch_transferred_on_eligible_cases": 4,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.3072916567325592
+      }
+    },
+    {
+      "seed": 125,
+      "arm": "paired",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          0.9479166865348816,
+          0.8958333134651184,
+          0.9270833134651184,
+          0.96875
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 0.4791666567325592,
+        "clean_strict_flips": 3,
+        "donor_patch_correct": 92,
+        "donor_patch_eligible_cases": 6,
+        "donor_patch_transferred_on_eligible_cases": 6,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.3072916567325592
+      }
+    },
+    {
+      "seed": 125,
+      "arm": "trace_paired",
+      "lexical": {
+        "accuracy": 1,
+        "strict_flip": 1,
+        "strict_hold": 1,
+        "quartet": 1,
+        "cue_conflict": 1,
+        "follows_cue": 0.5,
+        "spurious_flip": 0,
+        "quartets": 96,
+        "step_accuracy_by_hop_including_terminal_repeats": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patch": {
+        "pairs": 96,
+        "clean_case_accuracy": 1,
+        "clean_strict_flips": 96,
+        "donor_patch_correct": 192,
+        "donor_patch_eligible_cases": 192,
+        "donor_patch_transferred_on_eligible_cases": 192,
+        "start_state_only_case_accuracy": 0.5,
+        "zero_state_case_accuracy": 0.5,
+        "unrelated_patch_case_accuracy": 0.296875
+      }
+    }
+  ]
+}
