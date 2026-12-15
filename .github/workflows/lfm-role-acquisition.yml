@@ -7,7 +7,6 @@ on:
 permissions:
   contents: read
   actions: read
-  actions: read
 jobs:
   clauses:
     runs-on: ubuntu-latest
