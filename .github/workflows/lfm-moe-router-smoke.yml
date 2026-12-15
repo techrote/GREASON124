@@ -1,0 +1,38 @@
+name: LFM MoE mapped stock versus router tune
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-router-smoke.yml','experiments/lfm-moe-reap-order/lfm_router_application.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matched-router-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Two deepest routers plus output norm, versus unchanged baseline
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          f=experiments/lfm-moe-reap-order/lfm_router_application.py
+          for arm in stock train_only; do
+            /usr/bin/time -v -o "results/$arm-resource.txt" python -u "$f" --tune router --arm "$arm" --drop 0 --seed 23 --n 1 --steps 24 --out "results/$arm.json"
+            python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k:d[k] for k in ("arm","facts","results","train_losses","tuned_parameter_count","unique_clause_latency_s")},indent=2))' "results/$arm.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-moe-router-stock-vs-tune
+          path: results
