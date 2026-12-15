@@ -2,7 +2,7 @@ name: LFM2 clause curriculum plus route evaluation
 on:
   push:
     branches: [research/perturbation-lfm-clauses]
-    paths: ['.github/workflows/riddle-lfm-clauses.yml','experiments/perturbation-riddle-lab/lfm_clause_v3.py']
+    paths: ['.github/workflows/riddle-lfm-clauses.yml','experiments/perturbation-riddle-lab/lfm_clause_v4.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,11 +34,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49433194086
+          run-id: 49434980703
           name: lfm-clause-and-route-results
           path: ${{ runner.temp }}/lfm-warm
       - name: Learn orientation and score held-out full routes
-        run: python lfm_clause_v3.py --model-dir "$RUNNER_TEMP/lfm-base" --warm-last-block "$RUNNER_TEMP/lfm-warm/clause-last-layer.safetensors" --out runs/lfm-clauses --steps 96 --eval 32
+        run: python lfm_clause_v4.py --model-dir "$RUNNER_TEMP/lfm-base" --warm-last-block "$RUNNER_TEMP/lfm-warm/clause-last-layer.safetensors" --out runs/lfm-clauses --steps 96 --eval 32
       - name: Attach source license and modification notice
         if: always()
         run: |
