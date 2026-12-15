@@ -39,10 +39,11 @@ def main():
         intro=f"Classify which of two conflicting directives governs based on the rule only. Answer {labels[0]} for the earlier directive or {labels[1]} for the later directive.\n"
         ex="\n".join(f"Rule: {text}\nAnswer: {labels[pol]}" for text,pol in shots)
         prompts=[intro+ex+"\nRule: "+r["text"]+"\nAnswer:" for r in rr]
-        nums=[tok.encode(" "+nm,add_special_tokens=False) for nm in labels]
-        assert len(nums[0])==len(nums[1])==1 and nums[0]!=nums[1],nums
-        tokens=[tok.encode(x,add_special_tokens=False) for x in prompts]
-        assert all(all(tok.encode(x+" "+s,add_special_tokens=False)==v+n for s,n in zip(labels,nums)) for x,v in zip(prompts,tokens))
+        tokens=[];choices=[]
+        for prompt in prompts:
+            lhs,rhs=[tok.encode(prompt+" "+lab,add_special_tokens=False) for lab in labels]
+            assert lhs[:-1]==rhs[:-1] and lhs[-1]!=rhs[-1],(lhs[-5:],rhs[-5:])
+            tokens.append(lhs[:-1]);choices.append((lhs[-1],rhs[-1]))
         margins=[]
         start=time.perf_counter()
         with torch.inference_mode():
@@ -53,7 +54,8 @@ def main():
                 final=torch.tensor([len(v)-1 for v in t])
                 hs=model.model(input_ids=ids,attention_mask=masks,use_cache=False).last_hidden_state
                 z=model.lm_head(hs[ii,final]).float()
-                margins.extend((z[:,nums[0][0]]-z[:,nums[1][0]]).tolist())
+                options=torch.tensor(choices[off:off+len(t)])
+                margins.extend((z[ii,options[:,0]]-z[ii,options[:,1]]).tolist())
         return margins, dict(max_tokens=max(map(len,tokens)),wall_s=time.perf_counter()-start)
     direct=[(TRAIN[i][i%2],i%2) for i in (0,1,4,7,8,9)]
     mixed=[(EXTRA[i][i%2],i%2) for i in (0,1,3,4,8,9)]
