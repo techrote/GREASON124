@@ -1,0 +1,60 @@
+name: LFM real 50 percent REAP recalibration completion
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-order50-recal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recalibrated-order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49509275182
+          name: lfm-moe-fixed-order50
+          path: prior
+      - name: Verify finished fixed arms, then run only the unfinished arm
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(Path(f'prior/{s}.json').read_text()) for s in ('prune_only','prune_train','train_prune_fixed')]
+          assert rows[0]['masks']==rows[1]['masks']==rows[2]['masks']
+          assert len({d['current_params'] for d in rows})==1
+          print("Verified identical original expert IDs in all three finished arms.")
+          PY
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          /usr/bin/time -v -o results/resources.txt python -u experiments/lfm-moe-reap-order/lfm_router_receipts.py --tune router --arm train_prune_recalibrated --drop .50 --seed 23 --n 1 --steps 24 --out results/recal.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          old=json.loads(Path('prior/train_prune_fixed.json').read_text())
+          new=json.loads(Path('results/recal.json').read_text())
+          assert old['revision']==new['revision'] and old['seed']==new['seed'] and old['current_params']==new['current_params']
+          changes=[len(set(a)^set(b))//2 for a,b in zip(old['masks'],new['masks'])]
+          receipt=dict(experts_replaced_per_routed_layer=changes,changed_layers=sum(bool(n) for n in changes),
+                       fixed_facts=old["facts"],recalibrated_facts=new["facts"],fixed_routes=old["results"],recal_routes=new["results"])
+          Path('results/fixed-vs-recal.json').write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-moe-order50-recal
+          path: results
