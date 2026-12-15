@@ -52,7 +52,7 @@ EXTRA=(
  ("This is a weekend. For weekdays the last takes priority, and for weekends the first takes priority.", "This is a weekend. For weekdays the first takes priority, and for weekends the last takes priority."),
  ("Even if a spectator trusts the newer order, only the older order is enforceable.", "Even if a spectator trusts the older order, only the newer order is enforceable."),
  ("Unless authorised the last amendment governs, otherwise the first amendment governs. Permission was granted.", "Unless authorised the first amendment governs, otherwise the last amendment governs. Permission was granted."),
- ("The older motion is binding only if the newer motion is absent. Both are present and one must govern." , "The newer motion is binding only if the older motion is absent. Both are present and one must govern.")[::-1],
+ ("With both motions present, the older is mandatory and the newer is a fallback.", "With both motions present, the newer is mandatory and the older is a fallback."),
  ("The review board did not withdraw the initial instruction but did withdraw the last.", "The review board did not withdraw the last instruction but did withdraw the initial."),
 )
 FINAL=(
