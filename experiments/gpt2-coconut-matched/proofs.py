@@ -27,7 +27,6 @@ def q(seed, split, idx):
     evidence=[(z[i],z[i+1]) for z in (x,y) for i in range(depth)]
     evidence.append(tuple(junk))
     rng.shuffle(evidence)
-    pair_idxs={current:idx for idx,(current,_) in enumerate(evidence)}
     wordings=[rng.choice(ANCHOR_ONLY[split]) for _ in evidence]
     end_order=[x[-1],y[-1]]
     rng.shuffle(end_order)
@@ -35,9 +34,10 @@ def q(seed, split, idx):
     for proof in (0,1):
         g=dict(evidence)
         if proof:g[x[join]],g[y[join]]=g[y[join]],g[x[join]]
-        seen=[]; cursor=origin
+        seen=[]; visited=set(); cursor=origin
         while cursor in g:
-            assert cursor not in seen
+            assert cursor not in visited
+            visited.add(cursor)
             cursor=g[cursor];seen.append(cursor)
         assert len(seen)==depth
         assert cursor in end_order
