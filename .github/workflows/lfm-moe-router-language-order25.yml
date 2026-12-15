@@ -1,0 +1,74 @@
+name: LFM MoE 25 percent router-tuning order on language retention
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-router-language-order25.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock-single:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '45'
+      HF_HUB_ETAG_TIMEOUT: '20'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up exact runtime
+        run: |
+          mkdir -p results
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+      - name: Fetch pinned weights before inference
+        run: |
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          timeout 9m python -u - <<'PY'
+          from huggingface_hub import snapshot_download
+          from pathlib import Path
+          rev="6cfb83b04b0f0f12a64cb38ab553275d3ffe95d8"
+          p=snapshot_download("LiquidAI/LFM2.5-8B-A1B-Base",revision=rev,max_workers=2,
+             allow_patterns=["*.safetensors","*.json","*.jinja","tokenizer.model","LICENSE"])
+          assert Path(p).name==rev
+          Path("results/checkpoint.txt").write_text(p)
+          print("Finished pinned checkpoint fetch.")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49503253483
+          name: lfm-moe-fixed-order25
+          path: masks
+      - name: Matched post-training order, fixed mask, identical scoring
+        run: |
+          set -euo pipefail
+          f=experiments/lfm-moe-reap-order/lfm_router_language_order.py
+          python -m py_compile "$f"
+          source="$(cat results/checkpoint.txt)"
+          mapfile -t files < <(find masks -name prune_only.json)
+          test "${#files[@]}" -eq 1
+          for arm in prune_train train_prune_fixed; do
+            /usr/bin/time -v -o "results/$arm.resources.txt" python -u "$f" --model-dir "$source" --arm "$arm" --drop .25 --tune router --seed 23 --n 1 --steps 24 --mask-file "${files[0]}" --out "results/$arm.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          names=["prune_train","train_prune_fixed"]
+          rows=[json.loads(Path(f"results/{name}.json").read_text()) for name in names]
+          for key in ("seed","drop","masked_calibration_sha256","retained_params","revision","scored_tokens"):
+              assert rows[0][key]==rows[1][key], key
+          assert all(len(row["training_losses"])==24 for row in rows)
+          assert all(row["scored_tokens"]==190 for row in rows)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-moe-router-language-order25
+          path: results
