@@ -154,13 +154,13 @@ def main():
     z_views=[bank[torch.tensor([pos[s] for s in v])] for v in views]
     def scale(x):return x/x[:n].square().mean(0).sqrt().clamp_min(.1)/x.shape[-1]**.5
     def odd(v):return (v[0]-v[1])*.5
-    def invariant(v):return (v[0]-v[1]+v[2]-v[3])*.25
+    def invariant(v):return ((v[0]-v[1])+(v[2]-v[3]))*.25
     def fit(x):
         t=x[:n]
         w=t.T@torch.linalg.solve(t@t.T+.08*torch.eye(n),expected[:n])
         return x@w,w
     parity=torch.tensor([-1. if r.get("sensitive") else 1. for r in allrows]).view(-1,1)
-    def matched_order_parity(v):return (v[0]-v[1]+parity*(v[2]-v[3]))*.25
+    def matched_order_parity(v):return ((v[0]-v[1])+parity*(v[2]-v[3]))*.25
     arms={}
     for name,op in (("raw",lambda v:v[0]),("identity_odd",odd),("identity_odd_order_avg",invariant),("known_policy_order_parity",matched_order_parity)):
         a,b=scale(op(cue_views)),scale(op(z_views))
@@ -173,13 +173,14 @@ def main():
         out={};i=0
         for k,rows in ss.items():
             scores=d[i:i+len(rows)].tolist();i+=len(rows)
-            a=[dict(**r,margin=v,correct=v!=0 and int(v<0)==r["target"]) for r,v in zip(rows,scores)]
+            a=[dict(**r,margin=v,correct=abs(v)>1e-7 and int(v<0)==r["target"]) for r,v in zip(rows,scores)]
             out[k]=dict(correct=sum(r["correct"] for r in a),total=len(a),
                         strict_pairs=sum(x["correct"] and y["correct"] for x,y in zip(a[::2],a[1::2])),
                         pairs=len(a)//2,strict_complete=sum(all(q["correct"] for q in a[j:j+4]) for j in range(0,len(a),4)),
                         quartets=len(a)//4,observations=a)
         return out
     receipts={k:counts(d) for k,(d,w) in arms.items()}
+    print(json.dumps({k:[receipts[a][k]["strict_complete"] for a in ("identity_odd_order_avg_fused","known_policy_order_parity_fused","explicit_rule_oracle_on_amendments")] for k in amendments()}),flush=True)
     assert all(receipts["identity_odd_order_avg_fused"][k]["strict_complete"]==0 for k in amendments())
     assert all(receipts["explicit_rule_oracle_on_amendments"][k]["strict_complete"]==6 for k in amendments())
     args.out.mkdir(exist_ok=True,parents=True)
