@@ -39,6 +39,14 @@ OPEN=(
  ("A traveler recorded a release at {a} and then a commitment at {b}.","The recorded commitment at {b} was only valid following release at {a}."),
  ("The archive puts the stop at {a} immediately prior to the entry timestamp for {b}.","The entry timestamp for {b} is directly subsequent to the stop at {a}."),
 )
+FURTHER=(
+ ("The verified corridor begins in {a} and terminates in {b}.","Its far end is {b}; the corridor begins in {a}."),
+ ("Before entering the hangar at {b}, pass through the gate at {a}.","After passing through the gate at {a}, enter the hangar at {b}."),
+ ("A dispatch takes the cargo from {a} to the receiving bay {b}.","The receiving bay {b} is supplied from the dispatch at {a}."),
+ ("The signed roster puts {a} first, then {b} second.","The signed roster puts {b} second and {a} first."),
+ ("The route lists {a} as the stop prior to arrival at {b}.","The route lists arrival at {b} subsequent to the stop at {a}."),
+ ("To reach the terminus at {b}, use the departure from {a}.","Use the departure from {a} to reach the terminus at {b}."),
+)
 NOTES=(
  ("Unverified route: go from {a} to {b}.","Unsigned route: {b} comes after {a}."),
  ("Disregard the record saying {a} precedes {b}.","Unconfirmed: {b} is the eventual stop after {a}."),
@@ -131,7 +139,7 @@ def main():
                     for pre in ("","Report one. ","Report two. ")})
     targets.update({p+s:2 for group in TRAIN for s,_ in map(annotate,group)
                     for p in ("Unverified report: ","Disregard this chart: ","Unsigned itinerary: ")})
-    fixed={k:dict(annotate(t) for pair in g for t in pair) for k,g in (("known_primitives_new_composition",CLOSED),("novel_semantics",OPEN))}
+    fixed={k:dict(annotate(t) for pair in g for t in pair) for k,g in (("known_primitives_new_composition",CLOSED),("novel_semantics",OPEN),("further_unseen_constructions",FURTHER))}
     fixed["trust"]={p+annotate(t)[0]:2 for group in TEST_NOTES for t in group for p in ("Report one. ","Report two. ")}
     assert all(set(d).isdisjoint(targets) for d in fixed.values())
     assert all(len(position(s))==5*len(ANCHORS) for d in fixed.values() for s in d)
@@ -143,7 +151,7 @@ def main():
     import lfm_clause_v5 as old
     torch.set_num_threads(4)
     cases={}
-    for name,family,seed in (("known_primitives_new_composition",CLOSED,211091),("novel_semantics",OPEN,251093)):
+    for name,family,seed in (("known_primitives_new_composition",CLOSED,211091),("novel_semantics",OPEN,251093),("further_unseen_constructions",FURTHER,311011)):
         ext.HELDOUT=family; ext.HELDOUT_NOTES=TEST_NOTES
         cases[name]=[[(w,old.extract(w["prompt"])) for w in ext.scenario("compound36",i,seed,True)["worlds"]] for i in range(64)]
     truth={k:{**v,**fixed["trust"]} for k,v in fixed.items() if k!="trust"}
