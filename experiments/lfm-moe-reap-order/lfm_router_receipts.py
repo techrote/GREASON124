@@ -25,6 +25,7 @@ def main():
     p.add_argument("--seed",type=int,default=23)
     p.add_argument("--tune",choices=("norms","router"),default="norms")
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--fixed-mask-file",type=Path)
     a=p.parse_args()
     torch.manual_seed(a.seed)
     tok=AutoTokenizer.from_pretrained(REPO,revision=REV,trust_remote_code=False)
@@ -65,6 +66,11 @@ def main():
     if pad is None: raise ValueError("No padding token")
     base=sum(t.numel() for t in m.parameters())
     def mask():
+        if a.fixed_mask_file is not None:
+            prior=json.loads(a.fixed_mask_file.read_text())
+            assert prior["model"]==REPO and prior["revision"]==REV and prior["seed"]==a.seed and prior["drop"]==a.drop
+            assert prior["arm"]=="train_prune_fixed" and prior["masks"] and prior["calibration"]
+            return prior["masks"],prior["calibration"]
         evidence=calibrate(m,[torch.tensor([enc[s]]) for s in sorted(cal_lines)])
         return [retain(np.asarray(r["score"]),a.drop,m.config.num_experts_per_tok).tolist() for r in evidence],evidence
     masks=evidence=None
@@ -135,7 +141,7 @@ def main():
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(dict(seed=a.seed,arm=a.arm,drop=a.drop,base_params=base,
        current_params=sum(t.numel() for t in m.parameters()),masks=masks,calibration=evidence,
-       train_losses=losses,tune=a.tune,tuned_parameter_count=tuned_params,facts=facts,clause_observations=clause_observations,excluded_exact_overlap=overlap,results=results,
+       train_losses=losses,archived_mask_used=a.fixed_mask_file is not None,tune=a.tune,tuned_parameter_count=tuned_params,facts=facts,clause_observations=clause_observations,excluded_exact_overlap=overlap,results=results,
        unique_clause_latency_s=dict(p50=float(np.percentile(lat,50)),p95=float(np.percentile(lat,95))),
        process_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
        model=REPO,revision=REV),indent=2)+"\n")
