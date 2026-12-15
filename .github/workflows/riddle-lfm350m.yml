@@ -1,0 +1,73 @@
+name: LFM2-350M perturbation pilot and model mirror
+on:
+  push:
+    branches: [research/perturbation-lfm350m]
+    paths: ['.github/workflows/riddle-lfm350m.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mirror:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish the original revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=lfm2-350m-baseline-7212ba3
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets,url
+            exit 0
+          fi
+          mkdir bundle
+          cd bundle
+          base=https://huggingface.co/LiquidAI/LFM2-350M/resolve/7212ba35e776fbd3375be66b8f51fcfe80d7a569
+          for f in LICENSE README.md config.json generation_config.json tokenizer.json tokenizer_config.json chat_template.jinja special_tokens_map.json model.safetensors; do
+            curl --fail --silent --show-error --location --retry 3 "$base/$f" -o "$f"
+          done
+          printf '%s  %s\n' 387638dc889ff1a1395c3c2ab9605211e4c7e16f2d375361dd4e423b909a254e model.safetensors | sha256sum -c -
+          sha256sum LICENSE README.md config.json generation_config.json tokenizer.json tokenizer_config.json chat_template.jinja special_tokens_map.json model.safetensors > SHA256SUMS
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title "LFM2-350M baseline (Liquid AI, unmodified)" --notes "Unmodified LiquidAI/LFM2-350M @ 7212ba35e776fbd3375be66b8f51fcfe80d7a569, licensed under the accompanying LFM Open License v1.0. Baseline for GREASON124 research. The original model card and license are included." LICENSE README.md config.json generation_config.json tokenizer.json tokenizer_config.json chat_template.jinja special_tokens_map.json model.safetensors SHA256SUMS
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: experiments/perturbation-riddle-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install transformers==4.57.6 safetensors huggingface-hub
+      - name: Fetch exact stock revision
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lfm-base"
+          base=https://huggingface.co/LiquidAI/LFM2-350M/resolve/7212ba35e776fbd3375be66b8f51fcfe80d7a569
+          for f in LICENSE README.md config.json tokenizer.json tokenizer_config.json special_tokens_map.json chat_template.jinja model.safetensors; do
+            curl --fail --silent --show-error --location --retry 3 "$base/$f" -o "$RUNNER_TEMP/lfm-base/$f"
+          done
+          printf '%s  %s\n' 387638dc889ff1a1395c3c2ab9605211e4c7e16f2d375361dd4e423b909a254e "$RUNNER_TEMP/lfm-base/model.safetensors" | sha256sum -c -
+      - name: Train both copies and compare to stock
+        run: python lfm_pilot.py --model-dir "$RUNNER_TEMP/lfm-base" --out runs/lfm350m --steps 36 --eval 8
+      - name: Package provenance and modifications
+        if: always()
+        run: |
+          mkdir -p runs/lfm350m
+          cp "$RUNNER_TEMP/lfm-base/LICENSE" runs/lfm350m/LFM-LICENSE.txt
+          cp "$RUNNER_TEMP/lfm-base/README.md" runs/lfm350m/LIQUID-MODEL-CARD.md
+          printf '%s\n' 'The last-layer safetensors are modified research copies derived from LiquidAI/LFM2-350M @ 7212ba35e776fbd3375be66b8f51fcfe80d7a569. They are replacement parameters, not standalone checkpoints. Original license and attribution accompany them.' > runs/lfm350m/MODIFICATIONS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm350m-matched-pilot
+          path: experiments/perturbation-riddle-lab/runs/lfm350m/
+          if-no-files-found: error
