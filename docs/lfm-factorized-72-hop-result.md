@@ -1,5 +1,7 @@
 # Factorized 350M-assisted chain reader: 320/320 complete quartets
 
+> **Attribution correction (13:06 UTC):** [Two no-LFM controls](https://github.com/techrote/GREASON124/actions/runs/49544588220/job/152542379896) also reproduce all 320/320 quartets with the same cue direction and chain decoder: discard the fixed report prefix, or filter five trust words. Removing direction still gives 0/320. The original hybrid scores remain valid, but this dataset does **not** establish added LFM value for trust. The fixture inadvertently exposes source authority in superficial markers. The conclusions below describe the hybrid's internal ablation, not evidence that a neural trust reader was necessary.
+
 [Exact job](https://github.com/techrote/GREASON124/actions/runs/49531055106/job/152495155205) · [full results](https://github.com/techrote/GREASON124/actions/runs/49531055106/artifacts/16871819886).
 
 Both combinations of frozen-LFM trust with either cue-only or fused direction got 64/64 complete quartets on **each** of five route sets. That is 320/320 quartets and 1,280/1,280 worlds, including 42–56- and 58–72-hop sets with new confirmed/trust wording and 32 rumour entries per world. The two longer sets share grammar and use different topology seeds and depth bands; they are not two independent language families. Zeroed direction scores yielded zero flips. The two factorized arms rejected every injected undirected fork and cycle (80 each).
