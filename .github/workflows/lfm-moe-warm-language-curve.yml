@@ -1,0 +1,82 @@
+name: LFM MoE real expert-removal warm-language curve
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-warm-language-curve.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock-single:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '45'
+      HF_HUB_ETAG_TIMEOUT: '20'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up exact runtime
+        run: |
+          mkdir -p results
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+      - name: Fetch pinned weights before inference
+        run: |
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          timeout 9m python -u - <<'PY'
+          from huggingface_hub import snapshot_download
+          from pathlib import Path
+          rev="6cfb83b04b0f0f12a64cb38ab553275d3ffe95d8"
+          p=snapshot_download("LiquidAI/LFM2.5-8B-A1B-Base",revision=rev,max_workers=2,
+             allow_patterns=["*.safetensors","*.json","*.jinja","tokenizer.model","LICENSE"])
+          assert Path(p).name==rev
+          Path("results/checkpoint.txt").write_text(p)
+          print("Finished pinned checkpoint fetch.")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49503253483
+          name: lfm-moe-fixed-order25
+          path: masks/25
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49509275182
+          name: lfm-moe-fixed-order50
+          path: masks/50
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49552857690
+          name: reap75-train_prune_fixed
+          path: masks/75
+      - name: Matched prune-only curve with stock timing bookends
+        run: |
+          set -euo pipefail
+          f=experiments/lfm-moe-reap-order/lfm_prune_language_curve.py
+          source="$(cat results/checkpoint.txt)"
+          for key in stock_first 50 25 75 stock_last; do
+            arm=stock
+            args=()
+            if [[ "$key" != stock_* ]]; then
+              arm="prune$key"
+              if [[ "$key" = 75 ]]; then filename=train_prune_fixed.json; else filename=prune_only.json; fi
+              mapfile -t files < <(find "masks/$key" -name "$filename")
+              test "${#files[@]}" -eq 1
+              args+=(--mask-file "${files[0]}")
+            fi
+            /usr/bin/time -v -o "results/$key.resources.txt" python -u "$f" --model-dir "$source" --arm "$arm" "${args[@]}" --out "results/$key.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-moe-warm-language-curve
+          path: results
