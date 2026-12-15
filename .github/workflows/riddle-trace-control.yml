@@ -1,0 +1,30 @@
+name: Riddle Lab structured trace control
+on:
+  push:
+    branches: [research/perturbation-trace-control]
+    paths: ['experiments/perturbation-riddle-lab/**', '.github/workflows/riddle-trace-control.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: experiments/perturbation-riddle-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install -r requirements.txt
+      - run: python -m unittest -v test_riddles test_objectives
+      - run: python trace_control.py --out runs/trace-control --seeds 123 124 125
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trace-control-summary
+          path: experiments/perturbation-riddle-lab/runs/trace-control/summary.json
+          if-no-files-found: error
