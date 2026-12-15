@@ -1,4 +1,4 @@
-name: Robust riddle relation reader
+name: Robust riddle relation reader ensemble
 on:
   push:
     branches: [research/perturbation-robust-reader]
