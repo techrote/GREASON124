@@ -5,7 +5,8 @@ Terminal names are explicit. A reachable unsettled exit, dead end or cycle
 makes a unique terminal uncertifiable even when some routes reach it.
 """
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
+from pathlib import Path
 from time import perf_counter
 import argparse, json, random
 
@@ -133,11 +134,38 @@ def audit():
     assert certify("root",{"root":["a","b","c"]},{"a"},max_nodes=2).status=="budget"
     return dict(random_worlds_checked=random_worlds,reconverging_diamonds=out)
 
+def verify_facts(data, *, nodes=4096, edges=32768):
+    expected={"origin","terminals","edges"}
+    if not isinstance(data,dict) or set(data)!=expected:
+        raise ValueError("expected object with origin, terminals and edges")
+    valid=lambda v:isinstance(v,str) and 0<len(v)<=128 and v.strip()==v
+    if not valid(data["origin"]) or not isinstance(data["terminals"],list) or not data["terminals"] or not all(map(valid,data["terminals"])):
+        raise ValueError("origin and explicit terminals must be nonempty identifiers")
+    if not isinstance(data["edges"],list):
+        raise ValueError("edges must be a list of [from, to] arrays")
+    if len(data["edges"])>edges:
+        return Certificate("budget",None,())
+    g={}
+    for pair in data["edges"]:
+        if not isinstance(pair,list) or len(pair)!=2 or not all(map(valid,pair)):
+            raise ValueError("edges must be [from, to] arrays with nonempty identifiers")
+        g.setdefault(pair[0],[]).append(pair[1])
+    return certify(data["origin"],g,data["terminals"],max_nodes=nodes,max_edges=edges)
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--out")
+    p.add_argument("--facts",type=Path,help="Request a certificate for a structured JSON graph; no argument runs built-in audit.")
+    p.add_argument("--nodes",type=int,default=4096)
+    p.add_argument("--edges",type=int,default=32768)
     a=p.parse_args()
-    s=json.dumps(audit(),indent=2)+"\n"
+    if a.facts and a.facts.stat().st_size>8*1024*1024:
+        p.error("structured input exceeds the 8 MiB reader limit")
+    try:
+        result=asdict(verify_facts(json.loads(a.facts.read_text()), nodes=a.nodes, edges=a.edges)) if a.facts else audit()
+    except ValueError as e:
+        p.error(str(e))
+    s=json.dumps(result,indent=2)+"\n"
     if a.out:
         with open(a.out,"w",encoding="utf-8") as f:f.write(s)
     print(s)
