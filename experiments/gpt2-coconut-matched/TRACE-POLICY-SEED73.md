@@ -1,0 +1,11 @@
+# Matched trace-policy factorial (Draft/HOLD)
+
+This single campaign compares a two-node prefix target to the first node that diverges under the proof splice plus the terminal node, crossed with the existing paired loss. It does not recover or replicate Sophontic's withheld recipe. Only the two target labels change across the trace axis; pairing is toggled at both levels. Stock and direct answer supervision are independent same-corpus references; the cue-only predictor always copies the first named unreliable guess and uses the same scorer.
+
+- Fixed original GPT-2 revision `607a30d783dfa663caf39e06633721c8d4cfcd7e` and exact safetensors hash; each arm records actual tokenizer/model file hashes.
+- Seed 73, 96 updates for each trained arm, batch two quartets, same training permutation and evaluation IDs. The 96-update budget matches the earlier successfully completed campaign for feasibility, but seed and holdout offset differ, so historical scores are not the primary control.
+- Fixture preparation verifies exact cross-policy corpus identity after dropping only trace labels, unique cue-stripped proof prompts, globally unique quartet IDs, and prompt termination before any teacher trace. The model sees the same prompts without teacher traces at inference. No held-out selection or early stopping. The shared corpus and split digests are included with each score. Compare them before interpreting results.
+- Per split report strict proof flips, correct nuisance holds, complete quartets and cue-conflict correctness. Count swap eligibility only when both baseline predictions in a matched opposite-proof pair were correct. Transfer counts only receiver predictions that flip to the donor answer, never a margin change. Report 0 eligible as uninformative, not a failed transfer.
+- Run on standard GitHub-hosted `ubuntu-latest` in this public repository. Unique push-scoped branch and workflow, 45-minute start gate measured from launch commit, 36-minute per-job limit, no weights in artifacts.
+
+From `experiments/gpt2-coconut-matched/`, preflight with `python trace_policy_preflight.py`. With the pinned model files placed in `$MODEL`, run each cell using `python experiment.py --arm "$ARM" --model "$MODEL" --data "results/$TRACE.json" --out "results/$TRACE-$ARM" --seed 73 --steps 96 --batch 2`. Use prefix for the stock and direct controls.
