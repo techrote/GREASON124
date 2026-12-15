@@ -40,7 +40,7 @@ FRESH={
  ("For the performance use {a};","{b} broadcasts for technical rehearsal only."),
  ("The supervisor listens to {a} on the control link;","they leave {b} on standby."),
  ("The source entitled to publish an order is {a};","the mock console is {b}."),
- )
+ ),
  "conditional_voice":(
  ("Only the principal channel belongs to {a};","{b} carries the rehearsal feed."),
  ("The record approved for the live gate was sent by {a};","{b} operates a practice channel."),
