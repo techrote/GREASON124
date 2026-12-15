@@ -1,0 +1,37 @@
+name: LFM MoE file-backed prune-only pilot
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-mapped-prune.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mapped-prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Real BF16 pruning smoke (no training)
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          free -h | tee results/runner-memory.txt
+          df -h "$RUNNER_TEMP" | tee results/runner-disk.txt
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          /usr/bin/time -v -o results/process-resources.txt python -u experiments/lfm-moe-reap-order/lfm_application.py --arm prune_only --drop .5 --n 1 --steps 0 --out results/mmap-prune50.json
+          cat results/mmap-prune50.json | python -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d[k] for k in ("model","revision","base_params","current_params","results","unique_clause_latency_s","process_peak_rss_kib")},indent=2))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reap-mapped-prune50
+          path: results
