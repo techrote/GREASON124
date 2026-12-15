@@ -1,0 +1,14 @@
+name: Chain authorities and counterexamples
+on:
+  push:
+    branches: [research/lfm-endpoint-transfer]
+    paths: ['.github/workflows/lfm-chain-authority.yml','experiments/perturbation-riddle-lab/test_chain_authority.py']
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/perturbation-riddle-lab/test_chain_authority.py
