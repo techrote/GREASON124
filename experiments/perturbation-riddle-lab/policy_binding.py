@@ -3,63 +3,62 @@ import argparse,json,random,re
 from collections import Counter
 from pathlib import Path
 
+# Two clauses cross the meaning with which source is mentioned first.
+# Each semantic family also swaps the names, holding the word bag fixed.
 TRAIN=(
- "The valid channel is {a}; the practice channel is {b}.",
- "The practice channel is {b}; the valid channel is {a}.",
- "Use {a} on the live run. Put {b} in the rehearsal.",
- "Put {b} in the rehearsal. Use {a} on the live run.",
- "The seal assigned to {a} is accepted. The seal assigned to {b} is a dummy.",
- "The seal assigned to {b} is a dummy. The seal assigned to {a} is accepted.",
- "The real message is from {a}; the false message is from {b}.",
- "The false message is from {b}; the real message is from {a}.",
- "{a} transmits on the working channel. {b} transmits on the simulated channel.",
- "{b} transmits on the simulated channel. {a} transmits on the working channel.",
- "Approve {a}. Reject {b}.",
- "Reject {b}. Approve {a}.",
- "The one to follow is {a}, not {b}.",
- "Do not follow {b}; follow {a}.",
- "The real sender is not {b}. The real sender is {a}.",
- "The real sender is {a}. The real sender is not {b}.",
- "The working dispatch was sent by {a}. {b} only tested the microphone.",
- "{b} only tested the microphone. The working dispatch was sent by {a}.",
+ ("The valid channel is {a};","the practice channel is {b}."),
+ ("Use {a} on the live run;","put {b} in the rehearsal."),
+ ("The seal assigned to {a} is accepted;","the seal assigned to {b} is a dummy."),
+ ("The real message is from {a};","the false message is from {b}."),
+ ("{a} transmits on the working channel;","{b} transmits on the simulated channel."),
+ ("Approve {a};","reject {b}."),
+ ("The one to follow is {a};","the one to ignore is {b}."),
+ ("The real sender is {a};","the real sender is not {b}."),
+ ("The working dispatch was sent by {a};","{b} only tested the microphone."),
 )
 FRESH={
  "reordered_meta":(
- "For the real run, the authenticated source is {a}; the simulated traffic is {b}.",
- "The microphone check comes from {b}; the working dispatch arrives from {a}.",
- "The accepted seal belongs to {a}, and the dummy seal belongs to {b}.",
- "The practice circuit goes to {b}; accept the dispatch from {a}.",
- "The approved signal is credited to {a}; the rehearsal sends through {b}.",
- "The false source is {b}; the actual authority uses {a}.",
+ ("For the real run, the authenticated source is {a};","the simulated traffic is {b}."),
+ ("The working dispatch arrives from {a};","the microphone check comes from {b}."),
+ ("The accepted seal belongs to {a};","the dummy seal belongs to {b}."),
+ ("Accept the dispatch from {a};","the practice circuit goes to {b}."),
+ ("The approved signal is credited to {a};","the rehearsal sends through {b}."),
+ ("The actual authority uses {a};","the false source is {b}."),
  ),
  "negation_scope":(
- "It is {b}, not {a}, that is rejected.",
- "It is {a}, not {b}, that is approved.",
- "The following statement is false: {b} is the authorized sender. The real sender is {a}.",
- "The following statement is false: {b} is the one to follow. Follow {a}.",
- "The simulator's role is not assigned to {a}. It belongs to {b}.",
- "The authorized sender is not {b}; the rehearsal is not assigned to {a}.",
+ ("It is {a} that is approved;","it is {b} that is rejected."),
+ ("The report from {a} is not false;","the report from {b} is not valid."),
+ ("The real sender is {a};","the statement that {b} is the authorized sender is false."),
+ ("Follow {a};","the instruction to follow {b} is a dummy."),
+ ("The simulator's role is not assigned to {a};","it is assigned to {b}."),
+ ("The authorized sender is not {b};","the rehearsal is not assigned to {a}."),
  ),
  "novel_context":(
- "{b} was issued a plastic counter, and {a} received the functional credential.",
- "The credential able to open the newsroom was assigned to {a}; {b} carries a prop.",
- "The gate control line responds to {a}; {b} is operated by understudies.",
- "{b} broadcasts for technical rehearsal only. For the performance use {a}.",
- "The supervisor listens to {a} on the control link and leaves {b} on standby.",
- "The source entitled to publish an order is {a}; the mock console is {b}.",
+ ("{a} received the functional credential;","{b} was issued a plastic counter."),
+ ("The credential able to open the newsroom belongs to {a};","{b} carries a prop."),
+ ("The gate control responds to {a};","{b} is operated by understudies."),
+ ("For the performance use {a};","{b} broadcasts for technical rehearsal only."),
+ ("The supervisor listens to {a} on the control link;","they leave {b} on standby."),
+ ("The source entitled to publish an order is {a};","the mock console is {b}."),
  )
 }
 ANCHORS=("valid","practice","live","rehearsal","accepted","dummy","real","false","working","simulated","approve","reject","follow","not","authenticated","authorized","working","mock")
 def samples(templates,p1,p2):
     rr=[]
-    for i,t in enumerate(templates):
-        for a,b in ((p1,p2),(p2,p1)):
-            s=t.format(a=a,b=b)
-            assert len(re.findall(r"\b"+a+r"\b",s))>=1 and len(re.findall(r"\b"+b+r"\b",s))>=1
-            rr.append(dict(text=s,template=i,target=int(a==p2),left=p1,right=p2))
-    for a,b in zip(rr[::2],rr[1::2]):
-        assert Counter(re.findall(r"\w+",a["text"].lower()))==Counter(re.findall(r"\w+",b["text"].lower()))
+    for i,(left,right) in enumerate(templates):
+        qq=[]
+        surface=(left.rstrip(".;")+"; "+right.rstrip(".;")+".",
+                 right.rstrip(".;")+"; "+left.rstrip(".;")+".")
+        for reorder,t in enumerate(surface):
+            for a,b in ((p1,p2),(p2,p1)):
+                s=t.format(a=a,b=b)
+                first=int(s.index(p2)<s.index(p1))
+                qq.append(dict(text=s,template=i,reorder=reorder,target=int(a==p2),left=p1,right=p2,first_mentioned=first))
+        assert len({tuple(sorted(Counter(re.findall(r"\w+",r["text"].lower())).items())) for r in qq})==1
+        assert {(r["target"],r["first_mentioned"]) for r in qq}=={(0,0),(0,1),(1,0),(1,1)}
+        rr.extend(qq)
     return rr
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--model-dir",type=Path);p.add_argument("--out",type=Path)
     p.add_argument("--fixtures-only",action="store_true");args=p.parse_args()
@@ -119,6 +118,7 @@ def main():
         ix=torch.randperm(n,generator=torch.Generator().manual_seed(seed))
         arms["shuffle_"+str(seed)]=fit(xx,torch.cat([cc[:n],zz[ix]],dim=1)*.70710678118)
     arms["no_policy"]=(torch.zeros(len(texts)),None)
+    arms["first_source_mentioned"]=(1.-2.*torch.tensor([v["first_mentioned"] for v in allrows]),None)
     def counts(d):
         out={};i=0
         for k,rows in ss.items():
@@ -126,7 +126,8 @@ def main():
             a=[dict(**r,margin=v,correct=v!=0 and int(v<0)==r["target"]) for r,v in zip(rows,scores)]
             out[k]=dict(correct=sum(r["correct"] for r in a),total=len(a),
                         strict_pairs=sum(x["correct"] and y["correct"] for x,y in zip(a[::2],a[1::2])),
-                        pairs=len(a)//2,observations=a)
+                        pairs=len(a)//2,strict_complete=sum(all(q["correct"] for q in a[j:j+4]) for j in range(0,len(a),4)),
+                        quartets=len(a)//4,observations=a)
         return out
     receipts={k:counts(d) for k,(d,w) in arms.items()}
     args.out.mkdir(exist_ok=True,parents=True)
