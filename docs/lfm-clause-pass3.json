@@ -1,0 +1,425 @@
+{
+  "run": 49434980703,
+  "source": "721f37d026b6caf55f89bca1fe24ea55a61849dc",
+  "artifact": {
+    "id": 16829844641,
+    "name": "lfm-clause-and-route-results",
+    "size_in_bytes": 68143068,
+    "url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16829844641",
+    "archive_download_url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16829844641/zip",
+    "expired": false,
+    "created_at": "2026-12-15T01:10:09Z",
+    "expires_at": "2027-03-15T01:04:42Z",
+    "updated_at": "2026-12-15T01:10:09Z",
+    "digest": "sha256:bdfb8a486603af2b67811cf1ee07c202dd59e8f4728f22821c6db3ac5598fb89",
+    "workflow_run": {
+      "id": 49434980703,
+      "repository_id": 1497018897,
+      "head_repository_id": 1497018897,
+      "head_branch": "research/perturbation-lfm-clauses",
+      "head_sha": "721f37d026b6caf55f89bca1fe24ea55a61849dc"
+    }
+  },
+  "observations": [
+    {
+      "arm": "stock",
+      "scores": {
+        "match": {
+          "quartets": 32,
+          "accuracy": 0.109375,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0.21875,
+          "follows_cue": 0,
+          "spurious_flip": 0.21875,
+          "parse_outcomes": {
+            "conflicting_edges": 98,
+            "cycle_or_no_terminal": 16,
+            "ok": 14
+          }
+        },
+        "long": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "decoys": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "unseen": {
+          "quartets": 32,
+          "accuracy": 0.046875,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0.046875,
+          "spurious_flip": 0.15625,
+          "parse_outcomes": {
+            "conflicting_edges": 112,
+            "ok": 10,
+            "cycle_or_no_terminal": 6
+          }
+        },
+        "compound": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "fresh_compound": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "blind_compound": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "blind36": {
+          "quartets": 64,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 256
+          }
+        }
+      }
+    },
+    {
+      "arm": "warm_start",
+      "scores": {
+        "match": {
+          "quartets": 32,
+          "accuracy": 0.5625,
+          "strict_flip": 0.5625,
+          "strict_hold": 0.5625,
+          "quartet": 0.5625,
+          "cue_conflict": 0.5625,
+          "follows_cue": 0.28125,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 72,
+            "conflicting_edges": 44,
+            "cycle_or_no_terminal": 12
+          }
+        },
+        "long": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "decoys": {
+          "quartets": 32,
+          "accuracy": 0.71875,
+          "strict_flip": 0.71875,
+          "strict_hold": 0.71875,
+          "quartet": 0.71875,
+          "cue_conflict": 0.71875,
+          "follows_cue": 0.359375,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 30,
+            "ok": 92,
+            "cycle_or_no_terminal": 6
+          }
+        },
+        "unseen": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "compound": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "fresh_compound": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "blind_compound": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "blind36": {
+          "quartets": 64,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 256
+          }
+        }
+      }
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 1,
+      "loss": 3.1460399627685547
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 8,
+      "loss": 0.00731671042740345
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 16,
+      "loss": 1.0328551530838013
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 24,
+      "loss": 0.3013549745082855
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 32,
+      "loss": 0.009676962159574032
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 40,
+      "loss": 0.04424455761909485
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 48,
+      "loss": 0.09076156467199326
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 56,
+      "loss": 0.0037222339306026697
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 64,
+      "loss": 0.0029830567073076963
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 72,
+      "loss": 0.0018865849124267697
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 80,
+      "loss": 1.1920926823449918e-7
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 88,
+      "loss": 0.0005115977837704122
+    },
+    {
+      "arm": "clause_finetune",
+      "step": 96,
+      "loss": 0.0000020066811430297093
+    },
+    {
+      "arm": "clause_finetune",
+      "scores": {
+        "match": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "long": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "decoys": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "unseen": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "compound": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "fresh_compound": {
+          "quartets": 32,
+          "accuracy": 1,
+          "strict_flip": 1,
+          "strict_hold": 1,
+          "quartet": 1,
+          "cue_conflict": 1,
+          "follows_cue": 0.5,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "ok": 128
+          }
+        },
+        "blind_compound": {
+          "quartets": 32,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "conflicting_edges": 128
+          }
+        },
+        "blind36": {
+          "quartets": 64,
+          "accuracy": 0,
+          "strict_flip": 0,
+          "strict_hold": 0,
+          "quartet": 0,
+          "cue_conflict": 0,
+          "follows_cue": 0,
+          "spurious_flip": 0,
+          "parse_outcomes": {
+            "cycle_or_no_terminal": 256
+          }
+        }
+      }
+    }
+  ]
+}
