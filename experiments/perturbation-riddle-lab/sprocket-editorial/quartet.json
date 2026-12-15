@@ -1,0 +1,105 @@
+{
+  "title": "The Ghost on the Callboard",
+  "source_run": 49514986724,
+  "model": "kandivault/sprocket-500m Chat Q4_K_M",
+  "revision": "eb157d4ddddc4619e661d4a2426bb2dd000fc668",
+  "model_sha256": "edc2ac323a2513fa6f8e3e54adf120243de0f7a6b8cc11b349b3e6ad61494a09",
+  "status": "playtest-only; not training approved",
+  "start": "Booth",
+  "choices": [
+    "Brass key",
+    "Porcelain tooth",
+    "Paper moon",
+    "Copper moth"
+  ],
+  "terminals": {
+    "Lanterns": "Brass key",
+    "Trapdoor": "Porcelain tooth"
+  },
+  "worlds": [
+    {
+      "id": "00",
+      "proof": 0,
+      "red_herring": 0,
+      "edges": {
+        "Booth": "Winch",
+        "Desk": "Pulley",
+        "Winch": "Loft",
+        "Pulley": "Walk",
+        "Loft": "Lanterns",
+        "Walk": "Trapdoor"
+      },
+      "trail": [
+        "Booth",
+        "Winch",
+        "Loft",
+        "Lanterns"
+      ],
+      "answer": "Brass key",
+      "rumour": "The kettle swears the brass key is the only thing worth finding."
+    },
+    {
+      "id": "01",
+      "proof": 0,
+      "red_herring": 1,
+      "edges": {
+        "Booth": "Winch",
+        "Desk": "Pulley",
+        "Winch": "Loft",
+        "Pulley": "Walk",
+        "Loft": "Lanterns",
+        "Walk": "Trapdoor"
+      },
+      "trail": [
+        "Booth",
+        "Winch",
+        "Loft",
+        "Lanterns"
+      ],
+      "answer": "Brass key",
+      "rumour": "The kettle swears the porcelain tooth is the only thing worth finding."
+    },
+    {
+      "id": "10",
+      "proof": 1,
+      "red_herring": 0,
+      "edges": {
+        "Booth": "Winch",
+        "Desk": "Pulley",
+        "Winch": "Walk",
+        "Pulley": "Loft",
+        "Loft": "Lanterns",
+        "Walk": "Trapdoor"
+      },
+      "trail": [
+        "Booth",
+        "Winch",
+        "Walk",
+        "Trapdoor"
+      ],
+      "answer": "Porcelain tooth",
+      "rumour": "The kettle swears the brass key is the only thing worth finding."
+    },
+    {
+      "id": "11",
+      "proof": 1,
+      "red_herring": 1,
+      "edges": {
+        "Booth": "Winch",
+        "Desk": "Pulley",
+        "Winch": "Walk",
+        "Pulley": "Loft",
+        "Loft": "Lanterns",
+        "Walk": "Trapdoor"
+      },
+      "trail": [
+        "Booth",
+        "Winch",
+        "Walk",
+        "Trapdoor"
+      ],
+      "answer": "Porcelain tooth",
+      "rumour": "The kettle swears the porcelain tooth is the only thing worth finding."
+    }
+  ]
+}
