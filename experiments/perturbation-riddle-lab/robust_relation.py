@@ -15,6 +15,8 @@ import extended_instances as ext
 from riddles import LABELS, digest
 
 DIM=8192
+ANCHORS=(r"\bpredecessor\b",r"\bsuccessor\b",r"\bbefore\b",r"\bafter\b",r"\bprecedes\b",r"\bfollows\b",r"\borigin\w*\b",r"\bterminat\w*\b",r"\bfrom\b",r"\bto\b",r"\b(?:disregard|unsigned|unverified|unconfirmed|reject|rumor)\b")
+RESERVE=3*len(ANCHORS)
 THRESH=.60
 # Production holdout strings are stored only in old.FRESH / ext.HELDOUT, never as training rows.
 # The underlying semantic constructions and vocabulary are deliberately taught.
@@ -32,6 +34,14 @@ FORWARD=(
     "{a} precedes {b} on this accepted route.",
     "The official itinerary puts {a} before landing at {b}.",
     "The certified successor of stop {a} is {b}.",
+    "The certified register identifies {a} as the immediate predecessor of port {b}.",
+    "The route names station {a} as predecessor of {b}.",
+    "It reaches {a} before the scheduled stop at {b}.",
+    "The inspector says arrival at {a} precedes the passage through {b}.",
+    "From stop {a} the official transit line runs to the port {b}.",
+    "A route originating near {a} should terminate at the city of {b}.",
+    "Regular service originates at yard {a} and terminates near hub {b}.",
+    "After departing harbour {a}, continue to the station of {b}.",
 )
 REV=(
     "The immediate predecessor of {b} is stop {a}.",
@@ -48,6 +58,13 @@ REV=(
     "The route ends at {b} and originates at {a}.",
     "{b} is reached after departing from {a}.",
     "{b} is reached after stop {a}.",
+    "Before arriving at port {b}, the ship has to make a stop at station {a}.",
+    "Before a passenger gets to {b}, first have them visit station {a}.",
+    "The named predecessor of city {b}, as described in the official registry, is {a}.",
+    "Before the vessel approaches dock {b}, the known route passes through {a}.",
+    "Port {b} is the successor of transit hub {a}.",
+    "The official vessel reaches the harbour of {b} after departing {a}.",
+    "This authorized route terminates in {b} but originates near station {a}.",
 )
 TRUST=("","Confirmed. ","Approved dispatch. ","Verified record. ","Certified report. ","Official report. ","Authorized route. ")
 REJECT=("Rumor only: ","This is unconfirmed: ","Unverified dispatch: ","Disregard this note: ",
@@ -69,7 +86,10 @@ def token_stats(s):
         words=terms(re.sub(r"\bN\d{4}\b","entity",piece))
         result += [f"{tag}/"+w for w in words]
         result += [f"{tag}/"+u+" "+v for u,v in zip(words,words[1:])]
-    return list(set(int.from_bytes(hashlib.blake2s(u.encode(),digest_size=4).digest(),"little")%DIM for u in result))
+    lexical=list(set(int.from_bytes(hashlib.blake2s(u.encode(),digest_size=4).digest(),"little")%(DIM-RESERVE) for u in result))
+    semantic=[DIM-RESERVE+i*len(ANCHORS)+j for i,seg in enumerate((left,mid,right))
+              for j,expr in enumerate(ANCHORS) if re.search(expr,seg,re.I)]
+    return lexical,semantic
 
 def training(seed):
     rng=random.Random(seed)
@@ -92,7 +112,10 @@ def training(seed):
 
 def data(lines):
     x=torch.zeros((len(lines),DIM))
-    for i,s in enumerate(lines): x[i,token_stats(s)]=1
+    for i,s in enumerate(lines):
+        lexical,semantic=token_stats(s)
+        x[i,lexical]=1
+        x[i,semantic]=8
     return x
 
 def get_lines(prompt):
@@ -229,6 +252,17 @@ def main():
     first=ext.HELDOUT
     ext.HELDOUT=second
     sets["blind24"]=[ext.scenario("compound24",i,a.seed+1019,True) for i in range(a.eval)]
+    third=(
+        ("The approved manifest recognizes township {a} as the formal predecessor of depot {b}.",
+         "Before the vessel reaches the remote platform {b}, its dispatch calls for a stop at quay {a}."),
+        ("Originating just outside waypoint {a}, our official service terminates at station {b}.",
+         "Today this service terminates at the gates of {b} but originates at waypoint {a}."),
+        ("The chartered itinerary calls for arrival at {a} before any visit to stop {b}.",
+         "The day's public service reaches {b} after it departs from the platform of {a}."),
+    )
+    assert not {v for pair in third for v in pair}.intersection(FORWARD+REV+tuple(x for z in old.STYLES for x in z))
+    ext.HELDOUT=third
+    sets["blind36"]=[ext.scenario("compound36",i,a.seed+1713,True) for i in range(a.eval)]
     ext.HELDOUT=first
     ensemble={"scores":{name:evaluate(members,rows) for name,rows in sets.items()},
               "malformed":danger(members,sets["long"])}
