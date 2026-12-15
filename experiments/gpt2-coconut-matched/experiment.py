@@ -105,18 +105,21 @@ def exam(rows,trial,mode,stage,causal):
                 n=[w["cue"] for w in q["worlds"]]
                 records.append(dict(id=q["id"],depth=q["depth"],actual=p,expected=y,cue=n,
                     margins=(z[i,:,1]-z[i,:,0]).tolist(),counter={key:v[i] for key,v in altered.items()}))
+    return dict(summary=summarize(records, causal and bool(stage)),records=records)
+
+def summarize(records, causal):
     units=[("flip",((0,2),(1,3))),("hold",((0,1),(2,3)))]
     summary={name:sum(r["actual"][i]==r["expected"][i] and r["actual"][j]==r["expected"][j] for r in records for i,j in indices) for name,indices in units}
     summary.update(pairs=len(records)*2,quartets=sum(r["actual"]==r["expected"] for r in records),groups=len(records),
         correct=sum(x==y for r in records for x,y in zip(r["actual"],r["expected"])),
         cue_conflict_correct=sum(x==y for r in records for x,y,c in zip(r["actual"],r["expected"],r["cue"]) if y!=c))
-    if causal and stage:
+    if causal:
         summary["skip_changes"]=sum(a!=b for r in records for a,b in zip(r["actual"],r["counter"]["skip"]))
         targets=[(r,i) for r in records for i in range(4)
                  if r["actual"][i]==r["expected"][i] and r["actual"][i^2]==r["expected"][i^2]]
         summary["swap_eligible"]=len(targets)
         summary["swap_transfer"]=sum(r["counter"]["proof_swap"][i]==r["expected"][i^2] for r,i in targets)
-    return dict(summary=summary,records=records)
+    return summary
 
 def main():
     p=argparse.ArgumentParser()
@@ -173,12 +176,24 @@ def main():
     a.out.mkdir(exist_ok=True,parents=True)
     manifest=dict(arm=a.arm,seed=a.seed,steps=(a.steps if a.arm!="stock" else 0),batch=a.batch,
        trainable=sum(p.numel() for p in params),data_sha256=hashlib.sha256(a.data.read_bytes()).hexdigest(),milestones=diag)
+    match_path=a.data.with_name("match.json")
+    if match_path.exists():
+        match=read_json(match_path)
+        assert all([q["id"] for q in rows]==match["ids"][k] for k,rows in sets.items())
+        manifest["shared_sha256"]=match["shared_sha256"]
+        manifest["trace_policy"]=a.data.stem
+        manifest["split_sha256"]=match["split_sha256"]
+    hashes=a.data.with_name("model-files.sha256")
+    if hashes.exists():
+        manifest["model_files_sha256"]=dict((name, sha) for sha,name in (s.split() for s in hashes.read_text().splitlines()))
     manifest["holdout"]={}
+    manifest["cue_only"]={}
     for k,rows in sets.items():
         if k=="train":continue
         d=exam(rows,trial,mode,2 if mode=="latent" else 0,causal=True)
         (a.out/(k+".json")).write_text(json.dumps(d,indent=2)+"\n")
         manifest["holdout"][k]=d["summary"]
+        manifest["cue_only"][k]=summarize([dict(r, actual=r["cue"]) for r in d["records"]], False)
     (a.out/"summary.json").write_text(json.dumps(manifest,indent=2)+"\n")
     print(json.dumps(manifest,indent=2),flush=True)
     if a.save and a.arm!="stock":
