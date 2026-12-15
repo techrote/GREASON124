@@ -1,0 +1,75 @@
+name: LFM MoE Same-trained-state fixed vs recalibrated expert selection
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-recalibration-language.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock-single:
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '45'
+      HF_HUB_ETAG_TIMEOUT: '20'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up exact runtime
+        run: |
+          mkdir -p results
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+      - name: Fetch pinned weights before inference
+        run: |
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          timeout 9m python -u - <<'PY'
+          from huggingface_hub import snapshot_download
+          from pathlib import Path
+          rev="6cfb83b04b0f0f12a64cb38ab553275d3ffe95d8"
+          p=snapshot_download("LiquidAI/LFM2.5-8B-A1B-Base",revision=rev,max_workers=2,
+             allow_patterns=["*.safetensors","*.json","*.jinja","tokenizer.model","LICENSE"])
+          assert Path(p).name==rev
+          Path("results/checkpoint.txt").write_text(p)
+          print("Finished pinned checkpoint fetch.")
+          PY
+      - name: Generate masks and keep adapter on the runner only
+        run: |
+          set -euo pipefail
+          dir=experiments/lfm-moe-reap-order
+          source="$(cat results/checkpoint.txt)"
+          python -m py_compile "$dir/lfm_recalibration_prepare.py" "$dir/lfm_recalibration_language.py"
+          python -u "$dir/lfm_recalibration_prepare.py" --model-dir "$source" --arm train_prune_fixed --drop .50 --tune router --seed 23 --n 1 --steps 24 --out results/calibration.json --scratch "$RUNNER_TEMP/reap-mask-comparison"
+      - name: Three comparisons on identical text, adapter never uploaded
+        run: |
+          set -euo pipefail
+          p=experiments/lfm-moe-reap-order/lfm_recalibration_language.py
+          s="$RUNNER_TEMP/reap-mask-comparison"
+          source="$(cat results/checkpoint.txt)"
+          for variant in fixed recalibrated prune-only; do
+            mask="$variant"
+            args=()
+            if [[ "$variant" == prune-only ]]; then mask=fixed; else args=(--adapter "$s/tuned-router.safetensors"); fi
+            python -u "$p" --model-dir "$source" --arm prune50 --mask-file "$s/$mask.json" "${args[@]}" --out "results/$variant.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x,y,z=[json.loads(Path(f"results/{k}.json").read_text()) for k in ("fixed","recalibrated","prune-only")]
+          assert x["adapter_sha256"]==y["adapter_sha256"] and x["adapter_sha256"] and z["adapter_sha256"] is None
+          assert x["mask_sha256"]==z["mask_sha256"]!=y["mask_sha256"]
+          assert x["scored_tokens"]==y["scored_tokens"]==z["scored_tokens"]
+          assert x["retained_params"]==y["retained_params"]==z["retained_params"]==4591598336
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-moe-recalibration-language
+          path: results
