@@ -1,0 +1,60 @@
+name: LFM MoE complete real 75 percent prune-before baseline
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-order75-complete.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  completed-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49552857690
+          name: reap75-train_prune_fixed
+          path: prior
+      - name: Apply exact retained experts and finish the matched training arm
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          /usr/bin/time -v -o results/resources.txt python -u experiments/lfm-moe-reap-order/lfm_router_receipts.py --tune router --arm prune_train --drop .75 --seed 23 --n 1 --steps 24 --fixed-mask-file prior/train_prune_fixed.json --out results/prune_train.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          before=json.loads(Path("results/prune_train.json").read_text())
+          after=json.loads(Path("prior/train_prune_fixed.json").read_text())
+          assert before["archived_mask_used"] and before["masks"]==after["masks"]
+          assert before["current_params"]==after["current_params"]
+          assert set(before["clause_observations"])==set(after["clause_observations"])
+          ids=sorted(before["clause_observations"])
+          from collections import Counter
+          changes=Counter((after["clause_observations"][i]["prediction"],before["clause_observations"][i]["prediction"]) for i in ids)
+          result=dict(params=before["current_params"],before_facts=before["facts"],after_facts=after["facts"],
+                      before_routes=before["results"],after_routes=after["results"],
+                      paired_counts={f"{f}->{t}":n for (f,t),n in changes.items()},
+                      prediction_disagrees=sum(n for (f,t),n in changes.items() if f!=t),
+                      both_clauses=len(ids))
+          text=json.dumps(result,indent=2)
+          Path("results/compare-paired.json").write_text(text+"\n")
+          print(text)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reap75-fixed-mask-complete-pair
+          path: results
