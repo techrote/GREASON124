@@ -16,8 +16,11 @@ class Certificate:
     endpoint: str | None
     paths: tuple[tuple[str, ...], ...]
 
-def certify(origin, graph, terminals, *, max_nodes=4096, max_edges=32768):
+def certify(origin, graph, terminals, *, unresolved=(), max_nodes=4096, max_edges=32768):
     terminals=set(terminals)
+    unresolved=set(unresolved)
+    if terminals & unresolved:
+        raise ValueError('explicit terminals cannot carry unresolved exits')
     if max_nodes<1 or max_edges<0:
         raise ValueError("bad graph limits")
     parent={origin:None}
@@ -54,6 +57,9 @@ def certify(origin, graph, terminals, *, max_nodes=4096, max_edges=32768):
         return tuple(reversed(p))
     if len(terminals_seen)>1:
         return Certificate("ambiguous",None,tuple(path(v) for v in sorted(terminals_seen)[:2]))
+    reachable_unknown=unresolved.intersection(parent)
+    if reachable_unknown:
+        return Certificate('unresolved',None,(path(min(reachable_unknown)),))
     if dead:
         v=min(dead)
         return Certificate("dead_end",None,(path(v),))
@@ -132,17 +138,28 @@ def audit():
         out[n]=result
     assert certify("root",{"root":["a","b","c"]},{"a"},max_edges=2).status=="budget"
     assert certify("root",{"root":["a","b","c"]},{"a"},max_nodes=2).status=="budget"
-    return dict(random_worlds_checked=random_worlds,reconverging_diamonds=out)
+    base={"origin":"gate","terminals":["left","right"],"edges":[["gate","a"],["gate","b"],["a","left"],["b","left"]]}
+    known=verify_facts(base)
+    unknown=verify_facts({**base,"unresolved":["b"]})
+    detached=verify_facts({**base,"unresolved":["detached"]})
+    real_alt=verify_facts({**base,"edges":base["edges"]+[["b","right"]]})
+    assert (known.status,unknown.status,detached.status,real_alt.status)==("certified","unresolved","certified","ambiguous")
+    assert known.paths[0]==real_alt.paths[0]
+    return dict(random_worlds_checked=random_worlds,reconverging_diamonds=out,
+                extraction_boundary=dict(known=asdict(known),unknown=asdict(unknown),alternate=asdict(real_alt)))
 
 def verify_facts(data, *, nodes=4096, edges=32768):
     expected={"origin","terminals","edges"}
-    if not isinstance(data,dict) or set(data)!=expected:
-        raise ValueError("expected object with origin, terminals and edges")
+    if not isinstance(data,dict) or not expected<=set(data)<=expected|{"unresolved"}:
+        raise ValueError("expected object with origin, terminals, edges and optional unresolved nodes")
     valid=lambda v:isinstance(v,str) and 0<len(v)<=128 and v.strip()==v
     if not valid(data["origin"]) or not isinstance(data["terminals"],list) or not data["terminals"] or not all(map(valid,data["terminals"])):
         raise ValueError("origin and explicit terminals must be nonempty identifiers")
     if not isinstance(data["edges"],list):
         raise ValueError("edges must be a list of [from, to] arrays")
+    unknown=data.get("unresolved",[])
+    if not isinstance(unknown,list) or not all(map(valid,unknown)):
+        raise ValueError("unresolved must be a list of node identifiers")
     if len(data["edges"])>edges:
         return Certificate("budget",None,())
     g={}
@@ -150,7 +167,7 @@ def verify_facts(data, *, nodes=4096, edges=32768):
         if not isinstance(pair,list) or len(pair)!=2 or not all(map(valid,pair)):
             raise ValueError("edges must be [from, to] arrays with nonempty identifiers")
         g.setdefault(pair[0],[]).append(pair[1])
-    return certify(data["origin"],g,data["terminals"],max_nodes=nodes,max_edges=edges)
+    return certify(data["origin"],g,data["terminals"],unresolved=unknown,max_nodes=nodes,max_edges=edges)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
