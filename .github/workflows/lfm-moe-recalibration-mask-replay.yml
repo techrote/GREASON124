@@ -1,4 +1,4 @@
-name: LFM MoE Archived causal masks: isolated application scoring
+name: LFM MoE archived masks application scoring
 on:
   push:
     branches: [research/lfm-moe-reap-order]
@@ -18,7 +18,8 @@ jobs:
       HF_HUB_ETAG_TIMEOUT: '20'
     steps:
       - name: Enforce owner study cutoff
-        run: test "$(date +%s)" -lt "$(date -u -d '2026-12-15 19:10:00 UTC' +%s)"
+        run: |
+          test "$(date +%s)" -lt "$(date -u -d '2026-12-15 19:10:00 UTC' +%s)"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
