@@ -28,9 +28,11 @@ def scenario(split,idx,seed,orientation=False):
     depth=rng.randint(12,15) if orientation and split=="compound" else (rng.randint(8,11) if orientation and split=="long" else (rng.randint(4,7) if split in {"long","compound"} else rng.randint(1,3)))
     if split in {"superlong","compound24"}:
         depth=rng.randint(18,24)
+    if split=="compound36":
+        depth=rng.randint(28,36)
     if split=="frontier":
         depth=rng.randint(4,11)
-    start_id={"train":0,"match":1000,"long":2000,"decoys":3000,"unseen":4000,"compound":5000,"superlong":6000,"frontier":7000,"compound24":8000}[split]
+    start_id={"train":0,"match":1000,"long":2000,"decoys":3000,"unseen":4000,"compound":5000,"superlong":6000,"frontier":7000,"compound24":8000,"compound36":9000}[split]
     alias=rng.sample(range(start_id,start_id+950),4*(depth+1))
     chains=[["N%04d"%v for v in alias[i:i+depth+1]] for i in range(0,len(alias),depth+1)]
     query,alternate,*others=rng.sample(chains,4)
@@ -43,11 +45,11 @@ def scenario(split,idx,seed,orientation=False):
     links={a:b for _,a,b in facts}
     # Four equal-length components. Swapping the two entry edges preserves
     # in/out-degree, how many nodes reach each terminal, word inventory and length.
-    styles=HELDOUT if split in {"frontier","compound24"} else STYLES
+    styles=HELDOUT if split in {"frontier","compound24","compound36"} else STYLES
     edge_render=[rng.choice(rng.choice(styles)) for _ in facts]
     # Both nuisance variants use the same sentences with two endpoints swapped.
-    n_notes=(16 if split=="compound24" else (4 if split=="frontier" else 1))
-    note_specs=[(a,rng.choice(rng.choice(HELDOUT_NOTES if split in {"frontier","compound24"} else NOTES))) for a in
+    n_notes=(16 if split in {"compound24","compound36"} else (4 if split=="frontier" else 1))
+    note_specs=[(a,rng.choice(rng.choice(HELDOUT_NOTES if split in {"frontier","compound24","compound36"} else NOTES))) for a in
                 [start]+rng.choices([n for c in chains for n in c[:-1]],k=n_notes-1)]
     order=[("edge",i) for i in range(len(facts))]+[("item",a) for a in ends]+[("note",i) for i in range(n_notes*2)]
     rng.shuffle(order)
