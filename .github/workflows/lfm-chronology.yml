@@ -1,0 +1,44 @@
+name: LFM2 crossed chronology transfer
+on:
+  push:
+    branches: [research/lfm-endpoint-transfer]
+    paths: ['.github/workflows/lfm-chronology.yml','experiments/perturbation-riddle-lab/lfm_precedence.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  clauses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    defaults:
+      run:
+        working-directory: experiments/perturbation-riddle-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install transformers==4.57.6 safetensors
+      - name: Fetch exact mirrored model
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lfm-base"
+          base=https://github.com/techrote/GREASON124/releases/download/lfm2-350m-baseline-7212ba3
+          for f in LICENSE README.md config.json tokenizer.json tokenizer_config.json special_tokens_map.json chat_template.jinja model.safetensors; do
+            curl --fail --silent --show-error --location --retry 3 "$base/$f" -o "$RUNNER_TEMP/lfm-base/$f"
+          done
+          printf '%s  %s\n' 387638dc889ff1a1395c3c2ab9605211e4c7e16f2d375361dd4e423b909a254e "$RUNNER_TEMP/lfm-base/model.safetensors" | sha256sum -c -
+      - name: Qualify chronology independently of trust and mention order
+        run: |
+          python lfm_precedence.py --fixtures-only
+          python -u lfm_precedence.py --model-dir "$RUNNER_TEMP/lfm-base" --out runs/chronology
+          cp "$RUNNER_TEMP/lfm-base/LICENSE" runs/chronology/LFM-LICENSE.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-crossed-chronology-results
+          path: experiments/perturbation-riddle-lab/runs/chronology/
+          if-no-files-found: warn
