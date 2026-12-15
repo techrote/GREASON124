@@ -1,0 +1,37 @@
+name: Audit REAP cutoffs without inference
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-cutoff-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49509275182
+          name: lfm-moe-fixed-order50
+          path: old
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49520339167
+          name: lfm-moe-order50-recal
+          path: new
+      - name: Audit archived real scores
+        run: |
+          set -euo pipefail
+          mapfile -t x < <(find old -name train_prune_fixed.json)
+          mapfile -t y < <(find new -name recal.json)
+          test "${#x[@]}" -eq 1 && test "${#y[@]}" -eq 1
+          python experiments/lfm-moe-reap-order/audit_reap_cutoffs.py --old "${x[0]}" --new "${y[0]}" --out results/cutoffs.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lfm-moe-cutoff-audit
+          path: results
