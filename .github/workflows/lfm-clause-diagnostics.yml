@@ -1,0 +1,28 @@
+name: Inspect LFM clause failure templates
+on:
+  push:
+    branches: [research/perturbation-lfm-clauses]
+    paths: ['.github/workflows/lfm-clause-diagnostics.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49433194086
+          name: lfm-clause-and-route-results
+          path: report
+      - run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('report/trained-clause-predictions.json'))
+          for s,y in sorted(r.items()):
+              if s.startswith(('First show note.','Second show note.')) and y==2:
+                  continue
+              print(y,s)
+          PY
