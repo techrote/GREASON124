@@ -9,14 +9,12 @@ NEW=(
  ("For open premises give effect to the most recent notice; for closed premises give effect to the first notice. This building is closed.", "For open premises give effect to the first notice; for closed premises give effect to the most recent notice. This building is closed."),
  ("For open premises give effect to the first notice; for closed premises give effect to the most recent notice. This building is open.", "For open premises give effect to the most recent notice; for closed premises give effect to the first notice. This building is open."),
  ("Act as advised by the second note only if the first note is withdrawn. The first note has not been withdrawn.", "Act as advised by the first note only if the second note is withdrawn. The second note has not been withdrawn."),
- ("A later annotation does not supersede an earlier annotation when a supervisor has not signed it. No signature is present.", "An earlier annotation does not supersede a later annotation when a supervisor has not signed it. No signature is present."),
+ ("The later annotation does not supersede the earlier annotation when a supervisor has not signed it. No signature is present.", "The earlier annotation does not supersede the later annotation when a supervisor has not signed it. No signature is present."),
  ("The office received an early memo and a late memo. The late memo mistakes the early memo for the new order. The dispatcher explicitly assigned authority to the early memo.", "The office received an early memo and a late memo. The early memo mistakes the late memo for the new order. The dispatcher explicitly assigned authority to the late memo."),
  ("The most recent request will not be accepted while the original stands. The original stands.", "The original request will not be accepted while the most recent stands. The most recent stands."),
  ("If the lever is raised, the last statement is binding; if it is lowered, the first statement is binding. It was raised in rehearsal and lowered for the real run. This is the real run.", "If the lever is raised, the first statement is binding; if it is lowered, the last statement is binding. It was raised in rehearsal and lowered for the real run. This is the real run."),
  ("Give primacy to the original unless the change notice is approved. The change notice was rejected.", "Give primacy to the revision unless the change notice is approved. The change notice was rejected."),
 )
-# Final item deliberately changes words while earlier ones are word-bag matched.
-NEW=NEW[:-1]
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--fixtures-only",action="store_true")
