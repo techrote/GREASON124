@@ -57,9 +57,18 @@ def q(seed, split, idx):
     assert all(worlds[i]["trace"]==worlds[i+1]["trace"] for i in (0,2))
     return dict(id=f"{split}-{idx}",split=split,depth=depth,worlds=worlds)
 
-def build(n,hold):
+def build(n,hold,trace_policy='prefix', hold_offset=0):
     offsets={"train":71400000,"familiar":81500000,"lexical":91600000,"deep":101700000,"compound":111800000}
-    out={k:[q(seed+37*i,k,i) for i in range(n if k=="train" else hold)] for k,seed in offsets.items()}
+    out={k:[q(seed+37*i+(hold_offset if k!='train' else 0),k,i) for i in range(n if k=="train" else hold)] for k,seed in offsets.items()}
+    if trace_policy=="decisive":
+        for batch in out.values():
+            for qt in batch:
+                w=qt["worlds"]
+                first=next(i for i,(u,v) in enumerate(zip(w[0]["full_path"],w[2]["full_path"])) if u!=v)
+                for x in w:
+                    path=x["full_path"]
+                    x["trace"]=[path[first],path[-1]]
+                assert w[0]["trace"]!=w[2]["trace"] and w[0]["trace"]==w[1]["trace"] and w[2]["trace"]==w[3]["trace"]
     alltexts=[w["prompt"] for batch in out.values() for row in batch for w in row["worlds"]]
     assert len(alltexts)==len(set(alltexts))
     return out
@@ -69,8 +78,10 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--train",type=int,default=384)
     p.add_argument("--hold",type=int,default=48)
+    p.add_argument("--trace",choices=("prefix","decisive"),default="prefix")
+    p.add_argument("--hold-offset",type=int,default=0)
     a=p.parse_args()
-    inputs=build(a.train,a.hold)
+    inputs=build(a.train,a.hold,a.trace,a.hold_offset)
     a.out.parent.mkdir(parents=True,exist_ok=True)
-    a.out.write_text(json.dumps(dict(version=VERSION,splits=inputs),indent=2)+"\n")
+    a.out.write_text(json.dumps(dict(version=VERSION,splits=inputs,trace_policy=a.trace,hold_offset=a.hold_offset),indent=2)+"\n")
     print(json.dumps({k:len(v) for k,v in inputs.items()}))
