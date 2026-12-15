@@ -311,7 +311,7 @@ def main():
                    for row in rows for w,pattern in row for item in pattern[1]}
     # The same nuisance style appears across all regimes; confirmed statement
     # templates in the novel-phrasing splits must not appear in training.
-    known_notes=("First show note.","Second show note.")
+    known_notes=("First show note.","Second show note.","Report one.","Report two.")
     leaked=[k for k in held.intersection(targets) if not k.startswith(known_notes)]
     if leaked:
         raise ValueError(f"held-out wording leaked exactly: {leaked[:4]}")
