@@ -1,0 +1,28 @@
+name: Riddle Lab direction and depth stress
+on:
+  push:
+    branches: [research/perturbation-arrow-reversal]
+    paths: ['.github/workflows/riddle-directional-text.yml']
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: experiments/perturbation-riddle-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install -r requirements.txt
+      - run: python directional_text.py --orientation-challenge --out runs/directional --steps 210 --seeds 71 72 73
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directional-depth-results
+          path: experiments/perturbation-riddle-lab/runs/directional/summary.json
+          if-no-files-found: error
