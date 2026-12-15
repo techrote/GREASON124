@@ -1,0 +1,26 @@
+name: Audit matched GPT2 proof receipts
+on:
+  push:
+    branches: [research/gpt2-coconut-matched]
+    paths: ['.github/workflows/gpt2-coconut-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49629030170
+          pattern: gpt2-coconut-seed41-*
+          path: receipts
+      - name: Compare teacher-prefix changed versus unchanged and paired bootstrap
+        run: python3 experiments/gpt2-coconut-matched/audit.py --receipts receipts --out results/compare.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpt2-coconut-stratified-audit
+          path: results
