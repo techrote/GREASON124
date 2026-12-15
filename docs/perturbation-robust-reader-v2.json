@@ -1,0 +1,538 @@
+{
+  "source": "c6ac4f8dbb1db73765a37bb21255dd572dee0730",
+  "run": 49432753587,
+  "artifact": {
+    "id": 16828924431,
+    "name": "robust-relation-results",
+    "size_in_bytes": 1245,
+    "url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16828924431",
+    "archive_download_url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16828924431/zip",
+    "expired": false,
+    "created_at": "2026-12-15T00:51:50Z",
+    "expires_at": "2027-03-15T00:50:14Z",
+    "updated_at": "2026-12-15T00:51:50Z",
+    "digest": "sha256:4a43a1e59856141df567f3561724ac0ee77135998c7d6c9087bf7018e42826cd",
+    "workflow_run": {
+      "id": 49432753587,
+      "repository_id": 1497018897,
+      "head_repository_id": 1497018897,
+      "head_branch": "research/perturbation-robust-reader",
+      "head_sha": "c6ac4f8dbb1db73765a37bb21255dd572dee0730"
+    }
+  },
+  "rows": [
+    {
+      "malformed": {
+        "conflict_abstained": 64,
+        "cycle_abstained": 64,
+        "each": 64
+      },
+      "scores": {
+        "compound": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "compound24": {
+          "abstention": 234,
+          "cases": 256,
+          "correct": 22,
+          "cue_conflict_correct": 11,
+          "exact_path": 22,
+          "failure_modes": {
+            "missing_terminal": 234,
+            "ok": 22
+          },
+          "quartets": 64,
+          "strict_flip": 2,
+          "strict_hold": 11,
+          "three_hop_early_answer": 0
+        },
+        "decoys": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "frontier": {
+          "abstention": 146,
+          "cases": 256,
+          "correct": 110,
+          "cue_conflict_correct": 55,
+          "exact_path": 110,
+          "failure_modes": {
+            "missing_terminal": 146,
+            "ok": 110
+          },
+          "quartets": 64,
+          "strict_flip": 26,
+          "strict_hold": 55,
+          "three_hop_early_answer": 0
+        },
+        "long": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "match": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "superlong": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "unseen": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        }
+      },
+      "seed": 71,
+      "train_loss": 0.000015897150660748594,
+      "train_rows": 1270
+    },
+    {
+      "malformed": {
+        "conflict_abstained": 64,
+        "cycle_abstained": 64,
+        "each": 64
+      },
+      "scores": {
+        "compound": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "compound24": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "decoys": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "frontier": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "long": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "match": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "superlong": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "unseen": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        }
+      },
+      "seed": 72,
+      "train_loss": 0.000013604542800749186,
+      "train_rows": 1270
+    },
+    {
+      "malformed": {
+        "conflict_abstained": 64,
+        "cycle_abstained": 64,
+        "each": 64
+      },
+      "scores": {
+        "compound": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "compound24": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "decoys": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "frontier": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "long": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "match": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "superlong": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        },
+        "unseen": {
+          "abstention": 0,
+          "cases": 256,
+          "correct": 256,
+          "cue_conflict_correct": 128,
+          "exact_path": 256,
+          "failure_modes": {
+            "ok": 256
+          },
+          "quartets": 64,
+          "strict_flip": 128,
+          "strict_hold": 128,
+          "three_hop_early_answer": 0
+        }
+      },
+      "seed": 73,
+      "train_loss": 0.000013599509657069575,
+      "train_rows": 1270
+    },
+    {
+      "ensemble": {
+        "malformed": {
+          "conflict_abstained": 64,
+          "cycle_abstained": 64,
+          "each": 64
+        },
+        "scores": {
+          "blind24": {
+            "abstention": 252,
+            "cases": 256,
+            "correct": 4,
+            "cue_conflict_correct": 2,
+            "exact_path": 4,
+            "failure_modes": {
+              "conflicting_edges": 36,
+              "missing_terminal": 216,
+              "ok": 4
+            },
+            "quartets": 64,
+            "strict_flip": 0,
+            "strict_hold": 2,
+            "three_hop_early_answer": 0
+          },
+          "compound": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          },
+          "compound24": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          },
+          "decoys": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          },
+          "frontier": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          },
+          "long": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          },
+          "match": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          },
+          "superlong": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          },
+          "unseen": {
+            "abstention": 0,
+            "cases": 256,
+            "correct": 256,
+            "cue_conflict_correct": 128,
+            "exact_path": 256,
+            "failure_modes": {
+              "ok": 256
+            },
+            "quartets": 64,
+            "strict_flip": 128,
+            "strict_hold": 128,
+            "three_hop_early_answer": 0
+          }
+        }
+      }
+    }
+  ]
+}
