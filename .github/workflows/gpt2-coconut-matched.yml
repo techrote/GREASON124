@@ -1,0 +1,59 @@
+name: GPT2 matched latent curriculum
+on:
+  push:
+    branches: [research/gpt2-coconut-matched]
+    paths: ['.github/workflows/gpt2-coconut-matched.yml','experiments/gpt2-coconut-matched/experiment.py','experiments/gpt2-coconut-matched/proofs.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 36
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        arm: [stock, direct, text, latent, latent-paired]
+    env:
+      OMP_NUM_THREADS: '4'
+      ARM: ${{ matrix.arm }}
+      HF_HUB_DISABLE_XET: '1'
+    defaults:
+      run:
+        working-directory: experiments/gpt2-coconut-matched
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Freeze and verify corpus before reading weights
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python proofs.py --out results/data.json --train 384 --hold 48
+          python -m py_compile experiment.py
+      - name: Install pinned CPU runtime
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==4.53.3 safetensors==0.6.2
+      - name: Fetch original stock GPT2 checkpoint with exact hash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gpt2"
+          mkdir -p "$d"
+          url=https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e
+          for f in config.json tokenizer.json tokenizer_config.json model.safetensors; do
+            curl --fail --location --silent --show-error --retry 3 "$url/$f" -o "$d/$f"
+          done
+          printf '%s  %s\n' 248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707 "$d/model.safetensors" | sha256sum -c -
+      - name: Train or evaluate matched arm
+        run: |
+          set -euo pipefail
+          python -u experiment.py --arm "$ARM" --model "$RUNNER_TEMP/gpt2" --data results/data.json --out results --seed 41 --steps 96 --batch 2 --save
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpt2-coconut-seed41-${{ matrix.arm }}
+          path: experiments/gpt2-coconut-matched/results/
+          retention-days: 14
