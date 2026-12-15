@@ -9,7 +9,15 @@ Scope: the LFM2-350M directional/rule transfer and the LFM2.5-8B-A1B-Base prunin
 - [Known-commuting policy boundary](https://github.com/techrote/GREASON124/blob/63dfb852a50733acb8412935dccb7d17d3f2e8c2/docs/lfm-policy-order-boundary-result.md): 21/26 template quartets with constrained fusion versus 9/26 near-word baseline. The same procedure cannot score an order-sensitive amendment correctly; even supplied parity permits rather than solves the rule.
 - [Standalone and paired rule comparison](https://github.com/techrote/GREASON124/blob/1f5be8c4939939a60d38fedcc6e7e3964ae9bd2e/docs/lfm-policy-rule-roles-result.md): 3/8 fresh strict pairs at best without the alternate prompt. Privileged centering can reach 6/8 but is diagnostic only.
 - [Native few-shot](https://github.com/techrote/GREASON124/blob/9b98d4f90a9775ae5c9b53e5ce6fe937078df591/docs/lfm-policy-rule-native-result.md): the corrected balance-tested prompt run got at most 2/11 fresh strict pairs. Demonstrations did not rescue standalone rule interpretation.
-- [Executable branching verifier](https://github.com/techrote/GREASON124/blob/7803004cf72ce98b2eb6a007ab5c6ef5ab1ac582/docs/branching-route-certificate-result.md): confirmed against 2,700 enumerated small graphs; also ran 512 successive forks without enumerating 2^512 paths. Input is a complete candidate-edge graph, not prose.
+- [Executable branching verifier](https://github.com/techrote/GREASON124/blob/7803004cf72ce98b2eb6a007ab5c6ef5ab1ac582/docs/branching-route-certificate-result.md): confirmed against 2,700 enumerated small graphs; also ran 512 successive forks without enumerating 2^512 paths. Input is a complete candidate-edge graph, not prose. The [final JSON CLI gates](https://github.com/techrote/GREASON124/actions/runs/49621323755/job/152817114354) allow explicit unresolved exits; a reachable unresolved exit refuses certification. Proved why checking a single witness path is insufficient: when an alternative terminal branch is added, the original path survives unchanged, but the verdict becomes ambiguous. If a text extractor hides a branch and fails to flag any uncertainty, the checker cannot recover it.
+
+Minimal invocation (supply a complete candidate graph or tag unknown exits):
+
+```sh
+python experiments/perturbation-riddle-lab/route_certificate.py --facts graph.json
+```
+
+Example `graph.json`: `{"origin":"gate","terminals":["dock"],"edges":[["gate","bridge"],["bridge","dock"]],"unresolved":[]}`.
 
 **Resume:** branch `research/lfm-endpoint-transfer`, start from `route_certificate.py` and the strict policy-boundary panels. If returning to neural extraction, use fresh disjoint templates counterbalanced for style and authority, compare a no-model cue feature baseline, and treat correct graph construction and decision as separate gates. Do not use the true counterfactual in a deployed score.
 
