@@ -1,0 +1,57 @@
+name: LFM MoE literal completion and conditional 75 percent prune
+on:
+  push:
+    branches: [research/lfm-moe-reap-order]
+    paths: ['.github/workflows/lfm-moe-literal75.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stock-single:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '45'
+      HF_HUB_ETAG_TIMEOUT: '20'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up exact runtime
+        run: |
+          mkdir -p results
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+      - name: Fetch pinned weights before inference
+        run: |
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
+          timeout 9m python -u - <<'PY'
+          from huggingface_hub import snapshot_download
+          from pathlib import Path
+          rev="6cfb83b04b0f0f12a64cb38ab553275d3ffe95d8"
+          p=snapshot_download("LiquidAI/LFM2.5-8B-A1B-Base",revision=rev,max_workers=2,
+             allow_patterns=["*.safetensors","*.json","*.jinja","tokenizer.model","LICENSE"])
+          assert Path(p).name==rev
+          Path("results/checkpoint.txt").write_text(p)
+          print("Finished pinned checkpoint fetch.")
+          PY
+      - name: Score literal outputs and test 75 percent only after a stock gate passes
+        run: |
+          set -euo pipefail
+          source="$(cat results/checkpoint.txt)"
+          f=experiments/lfm-moe-reap-order/lfm_retention_literals.py
+          /usr/bin/time -v -o results/stock-resources.txt python -u "$f" --model-dir "$source" --arm stock --drop 0 --eval-seed 616 --out results/stock.json
+          if python -c 'import json,sys; d=json.load(open("results/stock.json")); sys.exit(0 if any(x["passes_stock_gate"] for x in d["tasks"].values()) else 1)'; then
+            /usr/bin/time -v -o results/prune-resources.txt python -u "$f" --model-dir "$source" --arm prune_only --drop .75 --eval-seed 616 --out results/prune75.json
+          else
+            echo 'No literal stock task met the pair-aware gate; did not prune.' | tee results/gate.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm-moe-literals-stock-and-75
+          path: results
