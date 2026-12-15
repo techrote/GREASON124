@@ -1,0 +1,12 @@
+{
+  "id": "train-42-000000",
+  "source": "editor-example",
+  "model_revision": "none",
+  "intro": "The velvet curtain rises for an audience of ghosts.",
+  "edge": "A ribbon leads from {a} toward {b}.",
+  "assignment": "The final ledger at {a} records {v}.",
+  "question": "Which exhibit do you discover by following the ribbons from {start} to the end?",
+  "reviewed_by": "example-editor",
+  "decision": "approved",
+  "base_sha256": "3cf897c17ac7c40d7f8fdcf37d6cf92801f75792c9e486324c6f8550aab263cb"
+}
