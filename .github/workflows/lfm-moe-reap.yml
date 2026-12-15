@@ -2,7 +2,7 @@ name: LFM MoE architecture and resource preflight
 on:
   push:
     branches: [research/lfm-moe-reap-order]
-    paths: ['.github/workflows/lfm-moe-reap.yml','experiments/lfm-moe-reap-order/lfm_smoke.py','experiments/lfm-moe-reap-order/lfm_hooks.py']
+    paths: ['.github/workflows/lfm-moe-reap.yml','experiments/lfm-moe-reap-order/lfm_smoke.py','experiments/lfm-moe-reap-order/lfm_hooks.py','experiments/lfm-moe-reap-order/lfm_application.py']
 permissions:
   contents: read
 jobs:
@@ -38,3 +38,51 @@ jobs:
             experiments/lfm-moe-reap-order/publisher.json
             experiments/lfm-moe-reap-order/trained-toy.json
             experiments/lfm-moe-reap-order/architecture-smoke.json
+
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - id: resources
+        name: Check memory and disk before downloading 16.94 GB of weights
+        shell: bash
+        run: |
+          set -euo pipefail
+          ram=$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)
+          disk=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          echo "Memory available KiB: $ram; disk available KiB: $disk"
+          result=false
+          if ((ram >= 25165824 && disk >= 25165824)); then result=true; fi
+          printf 'ok=%s\n' "$result" >> "$GITHUB_OUTPUT"
+          mkdir -p results
+          printf '{"available_memory_kib":%s,"available_disk_kib":%s,"pretrained_arm_feasible":%s}\n' "$ram" "$disk" "$result" > results/resource-gate.json
+      - uses: actions/setup-python@v5
+        if: steps.resources.outputs.ok == 'true'
+        with:
+          python-version: '3.12'
+      - name: One-seed matched pretrained five-arm pilot at 25 percent (then 50 if time permits)
+        if: steps.resources.outputs.ok == 'true'
+        shell: bash
+        env:
+          OMP_NUM_THREADS: '4'
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_CACHE: ${{ runner.temp }}/lfm-hub
+        run: |
+          set -euo pipefail
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+          script=experiments/lfm-moe-reap-order/lfm_application.py
+          for arm in stock train_only; do
+            python "$script" --arm "$arm" --drop 0 --steps 16 --n 8 --out "results/${arm}.json"
+          done
+          for rate in .25 .50; do
+            for arm in prune_only prune_train train_prune_fixed train_prune_recalibrated; do
+              python "$script" --arm "$arm" --drop "$rate" --steps 16 --n 8 --out "results/${arm}-${rate}.json"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reap-application
+          path: results
