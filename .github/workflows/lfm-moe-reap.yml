@@ -86,3 +86,30 @@ jobs:
         with:
           name: reap-application
           path: results
+
+  mapped-stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '4'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_CACHE: ${{ runner.temp }}/lfm-mmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test file-backed stock BF16 on one quartet per split
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 25165824
+          free -h
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          pip install transformers==5.27.1 numpy==2.3.5
+          mkdir -p results
+          /usr/bin/time -v python -u experiments/lfm-moe-reap-order/lfm_application.py --arm stock --drop 0 --n 1 --steps 0 --out results/mmap-stock.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reap-mapped-stock
+          path: results
