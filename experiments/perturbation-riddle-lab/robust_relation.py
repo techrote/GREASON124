@@ -1,6 +1,6 @@
 """Train a relation reader, then certify directed traversal without soft-path leakage."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
 import json
 import random
@@ -121,8 +121,16 @@ def infer(model,prompts):
     with torch.inference_mode():
         for i in range(0,len(inventory),256):
             seq=inventory[i:i+256]
-            q,k=model(data(seq)).softmax(-1).max(-1)
-            predictions.update(zip(seq,zip(k.tolist(),q.tolist())))
+            features=data(seq)
+            if isinstance(model,list):
+                votes=[m(features).softmax(-1).max(-1) for m in model]
+                for i,line in enumerate(seq):
+                    counts=Counter(int(k[i]) for q,k in votes if float(q[i])>=THRESH)
+                    chosen,n=counts.most_common(1)[0] if counts else (2,0)
+                    predictions[line]=(chosen,1 if n>=2 else 0)
+            else:
+                q,k=model(features).softmax(-1).max(-1)
+                predictions.update(zip(seq,zip(k.tolist(),q.tolist())))
     for start,items,relations in parsed:
         links=defaultdict(set)
         confidence=[]
@@ -189,6 +197,7 @@ def main():
     sets={s:[old.scenario(s,i,a.seed,True) for i in range(a.eval)] for s in old.STORY}
     sets.update({s:[ext.scenario(s,i,a.seed+250,True) for i in range(a.eval)] for s in ("superlong","frontier","compound24")})
     result={}
+    members=[]
     for seed in (71,72,73):
         torch.manual_seed(seed)
         rows=training(seed)
@@ -202,9 +211,29 @@ def main():
             loss.backward()
             opt.step()
         model.eval()
+        members.append(model)
         scores={s:evaluate(model,groups) for s,groups in sets.items()}
         result[seed]=dict(train_rows=len(rows),train_loss=float(loss.detach()),scores=scores,malformed=danger(model,sets["long"]))
         print(json.dumps(dict(seed=seed,**result[seed]),sort_keys=True),flush=True)
-    with open(a.out,"w") as f: json.dump(dict(data_hash={s:digest(groups) for s,groups in sets.items()},runs=result),f,indent=2)
+    # New heldout created after observing the diagnostic seed spread. No exact
+    # template or alias seed in this test is part of any member's training inventory.
+    second=(
+        ("The transit schedule originating at gate {a} terminates in the town of {b}.",
+         "The official manifest names stop {a} as the immediate predecessor of {b}."),
+        ("The official schedule reaches {a} before it arrives at stop {b}.",
+         "In the certified log, before the ship reaches {b}, it must first visit stop {a}."),
+        ("After departing from stop {a}, the final approved route visits station {b}.",
+         "The final approved route enters {b} after departure from station {a}."),
+    )
+    assert not {v for pair in second for v in pair}.intersection(FORWARD+REV+tuple(x for z in old.STYLES for x in z))
+    first=ext.HELDOUT
+    ext.HELDOUT=second
+    sets["blind24"]=[ext.scenario("compound24",i,a.seed+1019,True) for i in range(a.eval)]
+    ext.HELDOUT=first
+    ensemble={"scores":{name:evaluate(members,rows) for name,rows in sets.items()},
+              "malformed":danger(members,sets["long"])}
+    print(json.dumps(dict(ensemble=ensemble),sort_keys=True),flush=True)
+    with open(a.out,"w") as f: json.dump(dict(data_hash={s:digest(groups) for s,groups in sets.items()},
+                                                 runs=result,ensemble=ensemble),f,indent=2)
 
 if __name__=="__main__": main()
