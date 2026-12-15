@@ -1,0 +1,30 @@
+name: Riddle Lab hard text stress
+on:
+  push:
+    branches: [research/perturbation-hard-text]
+    paths: ['experiments/perturbation-riddle-lab/hard_text.py', '.github/workflows/riddle-hard-text.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    defaults:
+      run:
+        working-directory: experiments/perturbation-riddle-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install -r requirements.txt
+      - run: python -m unittest -v test_riddles test_objectives
+      - run: python hard_text.py --out runs/hard-text --steps 240 --seeds 71 72 73
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hard-text-results
+          path: experiments/perturbation-riddle-lab/runs/hard-text/summary.json
+          if-no-files-found: error
