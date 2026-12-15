@@ -1,0 +1,1430 @@
+{
+  "setup": {
+    "data": "pilot-data",
+    "out": "stock-pilot",
+    "model": "local copy of openai-community/gpt2 (safetensors verified)",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "steps": 48,
+    "batch": 2,
+    "max_tokens": 256,
+    "seed": 123,
+    "lr": 0.00004,
+    "flip_weight": 0.5,
+    "hold_weight": 0.5,
+    "margin": 1,
+    "last_blocks": 2,
+    "device": "cpu",
+    "threads": 4,
+    "smoke_random_tiny": false,
+    "save_checkpoints": false,
+    "torch": "2.7.1+cpu",
+    "answer_token_ids": [
+      317,
+      347,
+      327,
+      360
+    ],
+    "local_checkpoint_sha256": {
+      "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+      "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+      "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+      "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+    },
+    "dataset_sha256": {
+      "train": "10a5a2bf797f8c1f647c1aa031559a996646379b195ebe0a315af759a0de22b9",
+      "dev": "2f4c5dbed9546dfa1cd84ed1383916fdcd96fffb1c438ea58f029b55f985bfcf",
+      "lexical": "0942bd3101229870197b1e6ccac71dd63eaba20f44bd2bc1e36f44010cf28fa2",
+      "transfer": "03b92bbbd75b562776f4323ed4db26720f125b49668b5b09411a0ba2e3541b80"
+    },
+    "interpretation": "CPU workflow qualification only: one seed, one pass over 96 training quartets, 16 quartets per held-out split, last two blocks and final layer norm trainable."
+  },
+  "arms": {
+    "oracle": {
+      "evaluation": {
+        "dev": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 5,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 5,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 7,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 7,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 2,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          }
+        },
+        "lexical": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 6,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 4,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 5,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 2,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 9,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          }
+        },
+        "transfer": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_4": {
+            "quartets": 4,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "depth_5": {
+            "quartets": 6,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_backwards": {
+            "quartets": 16,
+            "accuracy": 1,
+            "strict_flip": 1,
+            "strict_hold": 1,
+            "quartet": 1,
+            "cue_conflict": 1,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          }
+        }
+      },
+      "loss": [],
+      "seconds": 0
+    },
+    "prop_list": {
+      "evaluation": {
+        "dev": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_1": {
+            "quartets": 5,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_2": {
+            "quartets": 5,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "skin_archive": {
+            "quartets": 7,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "skin_clockwork": {
+            "quartets": 7,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "skin_spectral": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          }
+        },
+        "lexical": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_1": {
+            "quartets": 6,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_2": {
+            "quartets": 4,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "skin_archive": {
+            "quartets": 5,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "skin_clockwork": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "skin_spectral": {
+            "quartets": 9,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          }
+        },
+        "transfer": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_4": {
+            "quartets": 4,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "depth_5": {
+            "quartets": 6,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          },
+          "skin_backwards": {
+            "quartets": 16,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0,
+            "follows_cue": 1,
+            "spurious_flip": 1
+          }
+        }
+      },
+      "loss": [],
+      "seconds": 0
+    },
+    "fixed_A": {
+      "evaluation": {
+        "dev": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.3125,
+            "strict_flip": 0,
+            "strict_hold": 0.3125,
+            "quartet": 0,
+            "cue_conflict": 0.3125,
+            "follows_cue": 0.3125,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 5,
+            "accuracy": 0.2,
+            "strict_flip": 0,
+            "strict_hold": 0.2,
+            "quartet": 0,
+            "cue_conflict": 0.2,
+            "follows_cue": 0.2,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 5,
+            "accuracy": 0.4,
+            "strict_flip": 0,
+            "strict_hold": 0.4,
+            "quartet": 0,
+            "cue_conflict": 0.4,
+            "follows_cue": 0.4,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.333333,
+            "strict_flip": 0,
+            "strict_hold": 0.333333,
+            "quartet": 0,
+            "cue_conflict": 0.333333,
+            "follows_cue": 0.333333,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 7,
+            "accuracy": 0.357143,
+            "strict_flip": 0,
+            "strict_hold": 0.357143,
+            "quartet": 0,
+            "cue_conflict": 0.357143,
+            "follows_cue": 0.357143,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 7,
+            "accuracy": 0.214286,
+            "strict_flip": 0,
+            "strict_hold": 0.214286,
+            "quartet": 0,
+            "cue_conflict": 0.214286,
+            "follows_cue": 0.214286,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          }
+        },
+        "lexical": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.28125,
+            "strict_flip": 0,
+            "strict_hold": 0.28125,
+            "quartet": 0,
+            "cue_conflict": 0.28125,
+            "follows_cue": 0.28125,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 4,
+            "accuracy": 0.375,
+            "strict_flip": 0,
+            "strict_hold": 0.375,
+            "quartet": 0,
+            "cue_conflict": 0.375,
+            "follows_cue": 0.375,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 5,
+            "accuracy": 0.3,
+            "strict_flip": 0,
+            "strict_hold": 0.3,
+            "quartet": 0,
+            "cue_conflict": 0.3,
+            "follows_cue": 0.3,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 9,
+            "accuracy": 0.222222,
+            "strict_flip": 0,
+            "strict_hold": 0.222222,
+            "quartet": 0,
+            "cue_conflict": 0.222222,
+            "follows_cue": 0.222222,
+            "spurious_flip": 0
+          }
+        },
+        "transfer": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.166667,
+            "strict_flip": 0,
+            "strict_hold": 0.166667,
+            "quartet": 0,
+            "cue_conflict": 0.166667,
+            "follows_cue": 0.166667,
+            "spurious_flip": 0
+          },
+          "depth_4": {
+            "quartets": 4,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_5": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_backwards": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          }
+        }
+      },
+      "loss": [],
+      "seconds": 0
+    },
+    "starting_checkpoint": {
+      "evaluation": {
+        "dev": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.3125,
+            "strict_flip": 0,
+            "strict_hold": 0.3125,
+            "quartet": 0,
+            "cue_conflict": 0.3125,
+            "follows_cue": 0.3125,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 5,
+            "accuracy": 0.2,
+            "strict_flip": 0,
+            "strict_hold": 0.2,
+            "quartet": 0,
+            "cue_conflict": 0.2,
+            "follows_cue": 0.2,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 5,
+            "accuracy": 0.4,
+            "strict_flip": 0,
+            "strict_hold": 0.4,
+            "quartet": 0,
+            "cue_conflict": 0.4,
+            "follows_cue": 0.4,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.333333,
+            "strict_flip": 0,
+            "strict_hold": 0.333333,
+            "quartet": 0,
+            "cue_conflict": 0.333333,
+            "follows_cue": 0.333333,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 7,
+            "accuracy": 0.357143,
+            "strict_flip": 0,
+            "strict_hold": 0.357143,
+            "quartet": 0,
+            "cue_conflict": 0.357143,
+            "follows_cue": 0.357143,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 7,
+            "accuracy": 0.214286,
+            "strict_flip": 0,
+            "strict_hold": 0.214286,
+            "quartet": 0,
+            "cue_conflict": 0.214286,
+            "follows_cue": 0.214286,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          }
+        },
+        "lexical": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.28125,
+            "strict_flip": 0,
+            "strict_hold": 0.28125,
+            "quartet": 0,
+            "cue_conflict": 0.28125,
+            "follows_cue": 0.28125,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 4,
+            "accuracy": 0.375,
+            "strict_flip": 0,
+            "strict_hold": 0.375,
+            "quartet": 0,
+            "cue_conflict": 0.375,
+            "follows_cue": 0.375,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 5,
+            "accuracy": 0.3,
+            "strict_flip": 0,
+            "strict_hold": 0.3,
+            "quartet": 0,
+            "cue_conflict": 0.3,
+            "follows_cue": 0.3,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 9,
+            "accuracy": 0.222222,
+            "strict_flip": 0,
+            "strict_hold": 0.222222,
+            "quartet": 0,
+            "cue_conflict": 0.222222,
+            "follows_cue": 0.222222,
+            "spurious_flip": 0
+          }
+        },
+        "transfer": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.166667,
+            "strict_flip": 0,
+            "strict_hold": 0.166667,
+            "quartet": 0,
+            "cue_conflict": 0.166667,
+            "follows_cue": 0.166667,
+            "spurious_flip": 0
+          },
+          "depth_4": {
+            "quartets": 4,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_5": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_backwards": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          }
+        }
+      },
+      "loss": [],
+      "seconds": 35.77
+    },
+    "answer_only": {
+      "evaluation": {
+        "dev": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.28125,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.28125,
+            "follows_cue": 0.28125,
+            "spurious_flip": 0.125
+          },
+          "depth_1": {
+            "quartets": 5,
+            "accuracy": 0.15,
+            "strict_flip": 0,
+            "strict_hold": 0.1,
+            "quartet": 0,
+            "cue_conflict": 0.2,
+            "follows_cue": 0.15,
+            "spurious_flip": 0.1
+          },
+          "depth_2": {
+            "quartets": 5,
+            "accuracy": 0.35,
+            "strict_flip": 0,
+            "strict_hold": 0.3,
+            "quartet": 0,
+            "cue_conflict": 0.3,
+            "follows_cue": 0.35,
+            "spurious_flip": 0.3
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.333333,
+            "strict_flip": 0,
+            "strict_hold": 0.333333,
+            "quartet": 0,
+            "cue_conflict": 0.333333,
+            "follows_cue": 0.333333,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 7,
+            "accuracy": 0.357143,
+            "strict_flip": 0,
+            "strict_hold": 0.357143,
+            "quartet": 0,
+            "cue_conflict": 0.357143,
+            "follows_cue": 0.321429,
+            "spurious_flip": 0.071429
+          },
+          "skin_clockwork": {
+            "quartets": 7,
+            "accuracy": 0.142857,
+            "strict_flip": 0,
+            "strict_hold": 0.071429,
+            "quartet": 0,
+            "cue_conflict": 0.142857,
+            "follows_cue": 0.178571,
+            "spurious_flip": 0.214286
+          },
+          "skin_spectral": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          }
+        },
+        "lexical": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.28125,
+            "strict_flip": 0,
+            "strict_hold": 0.28125,
+            "quartet": 0,
+            "cue_conflict": 0.28125,
+            "follows_cue": 0.28125,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 4,
+            "accuracy": 0.375,
+            "strict_flip": 0,
+            "strict_hold": 0.375,
+            "quartet": 0,
+            "cue_conflict": 0.375,
+            "follows_cue": 0.375,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 5,
+            "accuracy": 0.3,
+            "strict_flip": 0,
+            "strict_hold": 0.3,
+            "quartet": 0,
+            "cue_conflict": 0.3,
+            "follows_cue": 0.3,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 9,
+            "accuracy": 0.222222,
+            "strict_flip": 0,
+            "strict_hold": 0.222222,
+            "quartet": 0,
+            "cue_conflict": 0.222222,
+            "follows_cue": 0.222222,
+            "spurious_flip": 0
+          }
+        },
+        "transfer": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.166667,
+            "strict_flip": 0,
+            "strict_hold": 0.166667,
+            "quartet": 0,
+            "cue_conflict": 0.166667,
+            "follows_cue": 0.166667,
+            "spurious_flip": 0
+          },
+          "depth_4": {
+            "quartets": 4,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_5": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_backwards": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          }
+        }
+      },
+      "loss": [
+        {
+          "step": 1,
+          "total": 2.7385404109954834,
+          "ce": 2.7385404109954834,
+          "flip": 1.6116209030151367,
+          "hold": 0.00436375429853797
+        },
+        {
+          "step": 10,
+          "total": 1.682551383972168,
+          "ce": 1.682551383972168,
+          "flip": 1.263284683227539,
+          "hold": 0.0754036083817482
+        },
+        {
+          "step": 20,
+          "total": 1.6835095882415771,
+          "ce": 1.6835095882415771,
+          "flip": 1.2875347137451172,
+          "hold": 0.027817510068416595
+        },
+        {
+          "step": 30,
+          "total": 1.338465690612793,
+          "ce": 1.338465690612793,
+          "flip": 0.9436321258544922,
+          "hold": 0.017222018912434578
+        },
+        {
+          "step": 40,
+          "total": 1.5748770236968994,
+          "ce": 1.5748770236968994,
+          "flip": 1.2124547958374023,
+          "hold": 0.02959306538105011
+        },
+        {
+          "step": 48,
+          "total": 1.5205141305923462,
+          "ce": 1.5205141305923462,
+          "flip": 1.147796630859375,
+          "hold": 0.03218826651573181
+        }
+      ],
+      "seconds": 118.79
+    },
+    "paired": {
+      "evaluation": {
+        "dev": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.1875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.265625,
+            "spurious_flip": 0.125
+          },
+          "depth_1": {
+            "quartets": 5,
+            "accuracy": 0.15,
+            "strict_flip": 0,
+            "strict_hold": 0.1,
+            "quartet": 0,
+            "cue_conflict": 0.2,
+            "follows_cue": 0.15,
+            "spurious_flip": 0.1
+          },
+          "depth_2": {
+            "quartets": 5,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.2,
+            "quartet": 0,
+            "cue_conflict": 0.2,
+            "follows_cue": 0.2,
+            "spurious_flip": 0.1
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.333333,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.416667,
+            "spurious_flip": 0.166667
+          },
+          "skin_archive": {
+            "quartets": 7,
+            "accuracy": 0.285714,
+            "strict_flip": 0,
+            "strict_hold": 0.285714,
+            "quartet": 0,
+            "cue_conflict": 0.285714,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 7,
+            "accuracy": 0.142857,
+            "strict_flip": 0,
+            "strict_hold": 0,
+            "quartet": 0,
+            "cue_conflict": 0.071429,
+            "follows_cue": 0.214286,
+            "spurious_flip": 0.285714
+          },
+          "skin_spectral": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          }
+        },
+        "lexical": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.28125,
+            "strict_flip": 0,
+            "strict_hold": 0.28125,
+            "quartet": 0,
+            "cue_conflict": 0.28125,
+            "follows_cue": 0.28125,
+            "spurious_flip": 0
+          },
+          "depth_1": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_2": {
+            "quartets": 4,
+            "accuracy": 0.375,
+            "strict_flip": 0,
+            "strict_hold": 0.375,
+            "quartet": 0,
+            "cue_conflict": 0.375,
+            "follows_cue": 0.375,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_archive": {
+            "quartets": 5,
+            "accuracy": 0.3,
+            "strict_flip": 0,
+            "strict_hold": 0.3,
+            "quartet": 0,
+            "cue_conflict": 0.3,
+            "follows_cue": 0.3,
+            "spurious_flip": 0
+          },
+          "skin_clockwork": {
+            "quartets": 2,
+            "accuracy": 0.5,
+            "strict_flip": 0,
+            "strict_hold": 0.5,
+            "quartet": 0,
+            "cue_conflict": 0.5,
+            "follows_cue": 0.5,
+            "spurious_flip": 0
+          },
+          "skin_spectral": {
+            "quartets": 9,
+            "accuracy": 0.222222,
+            "strict_flip": 0,
+            "strict_hold": 0.222222,
+            "quartet": 0,
+            "cue_conflict": 0.222222,
+            "follows_cue": 0.222222,
+            "spurious_flip": 0
+          }
+        },
+        "transfer": {
+          "all": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          },
+          "depth_3": {
+            "quartets": 6,
+            "accuracy": 0.166667,
+            "strict_flip": 0,
+            "strict_hold": 0.166667,
+            "quartet": 0,
+            "cue_conflict": 0.166667,
+            "follows_cue": 0.166667,
+            "spurious_flip": 0
+          },
+          "depth_4": {
+            "quartets": 4,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "depth_5": {
+            "quartets": 6,
+            "accuracy": 0.25,
+            "strict_flip": 0,
+            "strict_hold": 0.25,
+            "quartet": 0,
+            "cue_conflict": 0.25,
+            "follows_cue": 0.25,
+            "spurious_flip": 0
+          },
+          "skin_backwards": {
+            "quartets": 16,
+            "accuracy": 0.21875,
+            "strict_flip": 0,
+            "strict_hold": 0.21875,
+            "quartet": 0,
+            "cue_conflict": 0.21875,
+            "follows_cue": 0.21875,
+            "spurious_flip": 0
+          }
+        }
+      },
+      "loss": [
+        {
+          "step": 1,
+          "total": 3.54653263092041,
+          "ce": 2.7385404109954834,
+          "flip": 1.6116209030151367,
+          "hold": 0.00436375429853797
+        },
+        {
+          "step": 10,
+          "total": 2.3328933715820312,
+          "ce": 1.6599584817886353,
+          "flip": 1.2698583602905273,
+          "hold": 0.07601147890090942
+        },
+        {
+          "step": 20,
+          "total": 2.31325101852417,
+          "ce": 1.663148045539856,
+          "flip": 1.276331901550293,
+          "hold": 0.02387404814362526
+        },
+        {
+          "step": 30,
+          "total": 1.8533741235733032,
+          "ce": 1.3634487390518188,
+          "flip": 0.9638314247131348,
+          "hold": 0.01601937785744667
+        },
+        {
+          "step": 40,
+          "total": 2.1689863204956055,
+          "ce": 1.5507876873016357,
+          "flip": 1.2063665390014648,
+          "hold": 0.030030574649572372
+        },
+        {
+          "step": 48,
+          "total": 2.1020658016204834,
+          "ce": 1.5148396492004395,
+          "flip": 1.1437187194824219,
+          "hold": 0.030733652412891388
+        }
+      ],
+      "seconds": 121.15
+    }
+  },
+  "difference_vs_answer_only": {
+    "dev": {
+      "delta": {
+        "accuracy": -0.03125,
+        "strict_flip": 0,
+        "strict_hold": -0.0625,
+        "quartet": 0,
+        "cue_conflict": -0.0625,
+        "follows_cue": -0.015625,
+        "spurious_flip": 0
+      },
+      "quartet_bootstrap_95": {
+        "strict_flip": [
+          0,
+          0
+        ],
+        "strict_hold": [
+          -0.15625,
+          0
+        ],
+        "quartet": [
+          0,
+          0
+        ],
+        "cue_conflict": [
+          -0.15625,
+          0
+        ]
+      }
+    },
+    "lexical": {
+      "delta": {
+        "accuracy": 0,
+        "strict_flip": 0,
+        "strict_hold": 0,
+        "quartet": 0,
+        "cue_conflict": 0,
+        "follows_cue": 0,
+        "spurious_flip": 0
+      },
+      "quartet_bootstrap_95": {
+        "strict_flip": [
+          0,
+          0
+        ],
+        "strict_hold": [
+          0,
+          0
+        ],
+        "quartet": [
+          0,
+          0
+        ],
+        "cue_conflict": [
+          0,
+          0
+        ]
+      }
+    },
+    "transfer": {
+      "delta": {
+        "accuracy": 0,
+        "strict_flip": 0,
+        "strict_hold": 0,
+        "quartet": 0,
+        "cue_conflict": 0,
+        "follows_cue": 0,
+        "spurious_flip": 0
+      },
+      "quartet_bootstrap_95": {
+        "strict_flip": [
+          0,
+          0
+        ],
+        "strict_hold": [
+          0,
+          0
+        ],
+        "quartet": [
+          0,
+          0
+        ],
+        "cue_conflict": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}
