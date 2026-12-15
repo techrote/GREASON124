@@ -1,0 +1,349 @@
+{
+  "run": 49430079202,
+  "source": "3e92bc75232e465f92a5fdf7deeec69f0fbcdd10",
+  "artifact": {
+    "id": 16830645639,
+    "name": "lfm350m-matched-pilot",
+    "size_in_bytes": 136272971,
+    "url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16830645639",
+    "archive_download_url": "https://api.github.com/repos/techrote/GREASON124/actions/artifacts/16830645639/zip",
+    "expired": false,
+    "created_at": "2026-12-15T01:00:02Z",
+    "expires_at": "2027-03-15T00:33:04Z",
+    "updated_at": "2026-12-15T01:00:02Z",
+    "digest": "sha256:f3b47c6b6a39fa6c1e6b0aa6916f5fc90f022d973735b3598b21d91fd7373bbf",
+    "workflow_run": {
+      "id": 49430079202,
+      "repository_id": 1497018897,
+      "head_repository_id": 1497018897,
+      "head_branch": "research/perturbation-lfm350m",
+      "head_sha": "3e92bc75232e465f92a5fdf7deeec69f0fbcdd10"
+    }
+  },
+  "observations": [
+    {
+      "arm": "stock",
+      "split": "match",
+      "quartets": 8,
+      "accuracy": 0.25,
+      "strict_flip": 0,
+      "strict_hold": 0.25,
+      "quartet": 0,
+      "cue_conflict": 0.25,
+      "follows_cue": 0.25,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "stock",
+      "split": "long",
+      "quartets": 8,
+      "accuracy": 0.1875,
+      "strict_flip": 0,
+      "strict_hold": 0.1875,
+      "quartet": 0,
+      "cue_conflict": 0.1875,
+      "follows_cue": 0.21875,
+      "spurious_flip": 0.0625
+    },
+    {
+      "arm": "stock",
+      "split": "decoys",
+      "quartets": 8,
+      "accuracy": 0.125,
+      "strict_flip": 0,
+      "strict_hold": 0.125,
+      "quartet": 0,
+      "cue_conflict": 0.125,
+      "follows_cue": 0.125,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "stock",
+      "split": "unseen",
+      "quartets": 8,
+      "accuracy": 0.21875,
+      "strict_flip": 0,
+      "strict_hold": 0.1875,
+      "quartet": 0,
+      "cue_conflict": 0.1875,
+      "follows_cue": 0.28125,
+      "spurious_flip": 0.1875
+    },
+    {
+      "arm": "stock",
+      "split": "compound",
+      "quartets": 8,
+      "accuracy": 0.28125,
+      "strict_flip": 0,
+      "strict_hold": 0.25,
+      "quartet": 0,
+      "cue_conflict": 0.25,
+      "follows_cue": 0.3125,
+      "spurious_flip": 0.1875
+    },
+    {
+      "arm": "answer_only",
+      "step": 1,
+      "loss": 3.474856376647949,
+      "ce": 3.474856376647949,
+      "flip": 2.483487367630005,
+      "hold": 0.025809403508901596
+    },
+    {
+      "arm": "answer_only",
+      "step": 5,
+      "loss": 2.1505441665649414,
+      "ce": 2.1505441665649414,
+      "flip": 1.6107122898101807,
+      "hold": 0.00006712316098855808
+    },
+    {
+      "arm": "answer_only",
+      "step": 10,
+      "loss": 0.9495981931686401,
+      "ce": 0.9495981931686401,
+      "flip": 1.0639607906341553,
+      "hold": 0.03261297196149826
+    },
+    {
+      "arm": "answer_only",
+      "step": 15,
+      "loss": 2.4264328479766846,
+      "ce": 2.4264328479766846,
+      "flip": 0.898989200592041,
+      "hold": 0.00011165199975948781
+    },
+    {
+      "arm": "answer_only",
+      "step": 20,
+      "loss": 2.6713452339172363,
+      "ce": 2.6713452339172363,
+      "flip": 1.8766353130340576,
+      "hold": 0.011838366277515888
+    },
+    {
+      "arm": "answer_only",
+      "step": 25,
+      "loss": 0.8682597875595093,
+      "ce": 0.8682597875595093,
+      "flip": 1.053743839263916,
+      "hold": 0.0006054620607756078
+    },
+    {
+      "arm": "answer_only",
+      "step": 30,
+      "loss": 0.6419461965560913,
+      "ce": 0.6419461965560913,
+      "flip": 0.7902007102966309,
+      "hold": 0.02702023647725582
+    },
+    {
+      "arm": "answer_only",
+      "step": 35,
+      "loss": 2.339186906814575,
+      "ce": 2.339186906814575,
+      "flip": 2.761791706085205,
+      "hold": 0.0001427268289262429
+    },
+    {
+      "arm": "answer_only",
+      "step": 36,
+      "loss": 3.6497366428375244,
+      "ce": 3.6497366428375244,
+      "flip": 1.2796833515167236,
+      "hold": 0.009211625903844833
+    },
+    {
+      "arm": "answer_only",
+      "split": "match",
+      "quartets": 8,
+      "accuracy": 0.125,
+      "strict_flip": 0,
+      "strict_hold": 0.125,
+      "quartet": 0,
+      "cue_conflict": 0.125,
+      "follows_cue": 0.125,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "answer_only",
+      "split": "long",
+      "quartets": 8,
+      "accuracy": 0.375,
+      "strict_flip": 0,
+      "strict_hold": 0.375,
+      "quartet": 0,
+      "cue_conflict": 0.375,
+      "follows_cue": 0.375,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "answer_only",
+      "split": "decoys",
+      "quartets": 8,
+      "accuracy": 0.25,
+      "strict_flip": 0,
+      "strict_hold": 0.25,
+      "quartet": 0,
+      "cue_conflict": 0.25,
+      "follows_cue": 0.28125,
+      "spurious_flip": 0.1875
+    },
+    {
+      "arm": "answer_only",
+      "split": "unseen",
+      "quartets": 8,
+      "accuracy": 0.15625,
+      "strict_flip": 0,
+      "strict_hold": 0.125,
+      "quartet": 0,
+      "cue_conflict": 0.125,
+      "follows_cue": 0.21875,
+      "spurious_flip": 0.125
+    },
+    {
+      "arm": "answer_only",
+      "split": "compound",
+      "quartets": 8,
+      "accuracy": 0.25,
+      "strict_flip": 0,
+      "strict_hold": 0.25,
+      "quartet": 0,
+      "cue_conflict": 0.25,
+      "follows_cue": 0.25,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "paired",
+      "step": 1,
+      "loss": 4.729504585266113,
+      "ce": 3.474856376647949,
+      "flip": 2.483487367630005,
+      "hold": 0.025809403508901596
+    },
+    {
+      "arm": "paired",
+      "step": 5,
+      "loss": 3.0566179752349854,
+      "ce": 2.2166247367858887,
+      "flip": 1.679915428161621,
+      "hold": 0.00007108974386937916
+    },
+    {
+      "arm": "paired",
+      "step": 10,
+      "loss": 1.0627583265304565,
+      "ce": 0.6850389242172241,
+      "flip": 0.6770577430725098,
+      "hold": 0.07838112115859985
+    },
+    {
+      "arm": "paired",
+      "step": 15,
+      "loss": 2.73675274848938,
+      "ce": 2.284703493118286,
+      "flip": 0.9037108421325684,
+      "hold": 0.0003877926501445472
+    },
+    {
+      "arm": "paired",
+      "step": 20,
+      "loss": 3.6726338863372803,
+      "ce": 2.893878936767578,
+      "flip": 1.5501298904418945,
+      "hold": 0.007379849907010794
+    },
+    {
+      "arm": "paired",
+      "step": 25,
+      "loss": 1.2583611011505127,
+      "ce": 0.7669917941093445,
+      "flip": 0.9814279079437256,
+      "hold": 0.0013107333797961473
+    },
+    {
+      "arm": "paired",
+      "step": 30,
+      "loss": 1.0933486223220825,
+      "ce": 0.6666837930679321,
+      "flip": 0.8395836353302002,
+      "hold": 0.01374592911452055
+    },
+    {
+      "arm": "paired",
+      "step": 35,
+      "loss": 3.5133979320526123,
+      "ce": 2.237510919570923,
+      "flip": 2.5510990619659424,
+      "hold": 0.000674832088407129
+    },
+    {
+      "arm": "paired",
+      "step": 36,
+      "loss": 3.4616918563842773,
+      "ce": 2.803281307220459,
+      "flip": 1.2950654029846191,
+      "hold": 0.021755509078502655
+    },
+    {
+      "arm": "paired",
+      "split": "match",
+      "quartets": 8,
+      "accuracy": 0.1875,
+      "strict_flip": 0.125,
+      "strict_hold": 0.1875,
+      "quartet": 0.125,
+      "cue_conflict": 0.1875,
+      "follows_cue": 0.15625,
+      "spurious_flip": 0.0625
+    },
+    {
+      "arm": "paired",
+      "split": "long",
+      "quartets": 8,
+      "accuracy": 0.375,
+      "strict_flip": 0,
+      "strict_hold": 0.375,
+      "quartet": 0,
+      "cue_conflict": 0.375,
+      "follows_cue": 0.375,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "paired",
+      "split": "decoys",
+      "quartets": 8,
+      "accuracy": 0.25,
+      "strict_flip": 0,
+      "strict_hold": 0.25,
+      "quartet": 0,
+      "cue_conflict": 0.25,
+      "follows_cue": 0.25,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "paired",
+      "split": "unseen",
+      "quartets": 8,
+      "accuracy": 0.0625,
+      "strict_flip": 0,
+      "strict_hold": 0.0625,
+      "quartet": 0,
+      "cue_conflict": 0.0625,
+      "follows_cue": 0.09375,
+      "spurious_flip": 0
+    },
+    {
+      "arm": "paired",
+      "split": "compound",
+      "quartets": 8,
+      "accuracy": 0.3125,
+      "strict_flip": 0.125,
+      "strict_hold": 0.3125,
+      "quartet": 0.125,
+      "cue_conflict": 0.3125,
+      "follows_cue": 0.25,
+      "spurious_flip": 0
+    }
+  ]
+}
