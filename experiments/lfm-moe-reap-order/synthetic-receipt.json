@@ -1,0 +1,584 @@
+{
+  "23": [
+    {
+      "drop": 0,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 7.838668564841756
+    },
+    {
+      "drop": 0,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.568034417201543
+    },
+    {
+      "drop": 0,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.568034417201543
+    },
+    {
+      "drop": 0,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.568034417201543
+    },
+    {
+      "drop": 0.25,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 8.558958739811558
+    },
+    {
+      "drop": 0.25,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.7193387840570693
+    },
+    {
+      "drop": 0.25,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.9555431019431074
+    },
+    {
+      "drop": 0.25,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mse": 1.2503296887600315
+    },
+    {
+      "drop": 0.5,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "mse": 9.844795974683972
+    },
+    {
+      "drop": 0.5,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "mse": 1.223460398386599
+    },
+    {
+      "drop": 0.5,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "mse": 2.0847565075843626
+    },
+    {
+      "drop": 0.5,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "mse": 2.0847565075843626
+    },
+    {
+      "drop": 0.75,
+      "arm": "prune_only",
+      "retained": [
+        3,
+        4
+      ],
+      "mse": 14.431590272765298
+    },
+    {
+      "drop": 0.75,
+      "arm": "prune_then_train",
+      "retained": [
+        3,
+        4
+      ],
+      "mse": 2.506471702557704
+    },
+    {
+      "drop": 0.75,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        3,
+        4
+      ],
+      "mse": 8.704384074551747
+    },
+    {
+      "drop": 0.75,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        4,
+        5
+      ],
+      "mse": 4.2770604996483215
+    }
+  ],
+  "71": [
+    {
+      "drop": 0,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 6.960467304627446
+    },
+    {
+      "drop": 0,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 1.0256280701032285
+    },
+    {
+      "drop": 0,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 1.0256280701032285
+    },
+    {
+      "drop": 0,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 1.0256280701032285
+    },
+    {
+      "drop": 0.25,
+      "arm": "prune_only",
+      "retained": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 6.6939589790183955
+    },
+    {
+      "drop": 0.25,
+      "arm": "prune_then_train",
+      "retained": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 1.2218810725625575
+    },
+    {
+      "drop": 0.25,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 1.6316540339267704
+    },
+    {
+      "drop": 0.25,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "mse": 1.3184711590208527
+    },
+    {
+      "drop": 0.5,
+      "arm": "prune_only",
+      "retained": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "mse": 6.253457223008709
+    },
+    {
+      "drop": 0.5,
+      "arm": "prune_then_train",
+      "retained": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "mse": 2.2518112929579304
+    },
+    {
+      "drop": 0.5,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "mse": 3.778291133086604
+    },
+    {
+      "drop": 0.5,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "mse": 3.1314826735563965
+    },
+    {
+      "drop": 0.75,
+      "arm": "prune_only",
+      "retained": [
+        1,
+        6
+      ],
+      "mse": 6.846279309325104
+    },
+    {
+      "drop": 0.75,
+      "arm": "prune_then_train",
+      "retained": [
+        1,
+        6
+      ],
+      "mse": 2.9436574637867015
+    },
+    {
+      "drop": 0.75,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        1,
+        6
+      ],
+      "mse": 3.905552190052412
+    },
+    {
+      "drop": 0.75,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        4,
+        7
+      ],
+      "mse": 2.9032366556747364
+    }
+  ],
+  "113": [
+    {
+      "drop": 0,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 6.564815357364085
+    },
+    {
+      "drop": 0,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.98081041044365
+    },
+    {
+      "drop": 0,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.98081041044365
+    },
+    {
+      "drop": 0,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mse": 0.98081041044365
+    },
+    {
+      "drop": 0.25,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "mse": 6.795196362776151
+    },
+    {
+      "drop": 0.25,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "mse": 1.1917591233221252
+    },
+    {
+      "drop": 0.25,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "mse": 1.24766035062109
+    },
+    {
+      "drop": 0.25,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "mse": 1.24766035062109
+    },
+    {
+      "drop": 0.5,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mse": 9.228186200378845
+    },
+    {
+      "drop": 0.5,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mse": 2.1181175431598804
+    },
+    {
+      "drop": 0.5,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mse": 3.9297416472099647
+    },
+    {
+      "drop": 0.5,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "mse": 2.249367822938919
+    },
+    {
+      "drop": 0.75,
+      "arm": "prune_only",
+      "retained": [
+        0,
+        4
+      ],
+      "mse": 7.728484614045001
+    },
+    {
+      "drop": 0.75,
+      "arm": "prune_then_train",
+      "retained": [
+        0,
+        4
+      ],
+      "mse": 2.2133093730095084
+    },
+    {
+      "drop": 0.75,
+      "arm": "train_then_prune_frozen_mask",
+      "retained": [
+        0,
+        4
+      ],
+      "mse": 3.707797421571243
+    },
+    {
+      "drop": 0.75,
+      "arm": "train_then_recalibrate_prune",
+      "retained": [
+        4,
+        5
+      ],
+      "mse": 3.346578693786751
+    }
+  ]
+}
