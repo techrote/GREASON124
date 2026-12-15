@@ -93,7 +93,6 @@ jobs:
     env:
       OMP_NUM_THREADS: '4'
       HF_HUB_DISABLE_XET: '1'
-      HF_HUB_CACHE: ${{ runner.temp }}/lfm-mmap
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -107,6 +106,7 @@ jobs:
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
           pip install transformers==5.27.1 numpy==2.3.5
           mkdir -p results
+          export HF_HUB_CACHE="$RUNNER_TEMP/lfm-mmap"
           /usr/bin/time -v python -u experiments/lfm-moe-reap-order/lfm_application.py --arm stock --drop 0 --n 1 --steps 0 --out results/mmap-stock.json
       - uses: actions/upload-artifact@v4
         if: always()
