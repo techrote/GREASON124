@@ -1,5 +1,6 @@
 import argparse, hashlib, json, os, time
 from pathlib import Path
+import sys
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -61,6 +62,10 @@ def real(root, device, steps):
     for name,digest in PIN.items():
         b=(root/name).read_bytes()
         assert hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()==digest, name
+    # Text-only run: ignore unrelated globally installed optional GPU media extensions.
+    for optional in ('torchvision', 'torchaudio'):
+        if optional not in sys.modules:
+            sys.modules[optional] = None
     from transformers import AutoModelForCausalLM, AutoTokenizer
     use_cuda = device=="cuda"
     if use_cuda:
