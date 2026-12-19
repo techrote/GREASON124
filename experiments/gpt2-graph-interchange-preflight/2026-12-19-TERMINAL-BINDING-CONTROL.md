@@ -82,3 +82,8 @@ check(totals.fixed.correct===112&&totals.fixed.strictBindingPairs===0,'fixed-bin
 check(totals.wrongBinding.strictBindingPairs===0&&totals.wrongBinding.invariantBindingPairs===48,'opposite binding contrast failed');
 console.log(JSON.stringify({scope:'symbolic only',rawPrompts:128,semanticPrompts:32,semanticBindingPairs:16,decisiveSemanticPairs:4,totals},null,2));
 ```
+
+
+### Exact decisive cases and scope
+
+An input mask with fewer than two ones makes both banks false. With at least three ones, either pairing must contain one full pair, so both banks are true. At exactly two ones, only AB and CD make the left bank true alone; only AC and BD make the right bank true alone. AD and BC make neither true. Those four cases (masks 3, 12, 5, 10 with A as the low bit) are the *only* decisive underlying pairs, not four independent topology templates. Each decisive pair contains one Yes and one No; decisive arms are balanced 16/16. The full raw set is not balanced (56 Yes, 72 No). There is no no-anchor or learned baseline in this test; names remain fixed and although rows reverse, query-binding edges remain positionally recognizable. No training or inference.
