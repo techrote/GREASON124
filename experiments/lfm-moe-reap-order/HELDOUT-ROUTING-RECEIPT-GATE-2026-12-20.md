@@ -1,0 +1,7 @@
+# Held-out routing receipt gate, 2026-12-20 22:45 UTC wake
+
+Verified research head: a83a27b7c1a7073c17068642607fa68769d2d483. The prior revision added a calibration tie audit only. Fixed-25 archive 16862464433 and same-host recalibration archive 16907087320 remain unexpired; cancelled campaign 49687447923 has no artifacts. There is no matched efficacy evidence on identical tuned tensors. The tie audit says 9 of 10 swaps are optional on calibration traffic; that does not establish which mask best serves unseen traffic.
+
+## Next falsification
+
+Capture one dense, same-host routing trace on disjoint held-out literal and role/order perturbation streams, exact tokenizer/model/tuned state, fixed token IDs and masks (original, canonical recalibrated and overlap-first tie selection). Save stage receipt and tensor digest before spending on evaluation. For each mask measure lost routing probability mass, per-token zero retained top-k rate, layer-stratified disagreement and effective expert use. Keep calibration-free streams separate; label unknown holdout overlap if evidence is missing. Negative controls: identical mask must give bit-identical replay outputs, shuffled assignments should reduce retention, and compare against unpruned. Do not infer NLL or application gains from routing. Only stage one matched NLL/application pass after a complete routing receipt; report tradeoffs and shortfall even if a match fails. No dispatch this wake.
