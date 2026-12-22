@@ -54,3 +54,44 @@ for (const [name,rows] of [['all',traffic],...['literal','perturbed'].map(n=>[n,
   console.log(name, 'A', a, 'B', b, 'B-A', b-a, 'range', bounds(rows,1));
 }
 ```
+
+
+## 2026-12-22 — Preserve token alignment across MoE layers
+
+Verified starting head `f3aad0fb315ff41b1068339a068563523ffccced`. Cancelled job 153052317819 still has no artifact. The unexpired calibration archive 16907087320 retains the known digest but is not a held-out trace. No new workflow dispatched.
+
+Layer-wise histograms do not show whether exposure concentrates on the same tokens at different depths. In this two-layer, four-token, equal-weight top-2 fixture, two masks match the **entire** retained-mass histogram in both layers (0, 0, 0.5, 1). Both average 3/8 and have two zero-retained tokens per layer. Mask A concentrates zeros on two tokens in both layers; mask B touches all four tokens only once. Neither is a blanket winner. Report at least any zero, two-or-more zeros, and maximum consecutive MoE-layer zero streak for the same exact token positions, with rates stratified by document. Keep per-layer exposure in the same receipt. A dense-route zero refers only to mass retained by the candidate mask: it is not a zero activation, NLL change, application failure, or inference-speed measurement.
+
+| Mask | Mean per layer | Zero per layer | Any zero /4 | Both layers zero /4 |
+|---|---:|---:|---:|---:|
+| A | 3/8 | 2/4 | 2 | 2 |
+| B | 3/8 | 2/4 | 4 | 0 |
+| Dense | 1 | 0/4 | 0 | 0 |
+
+Key each record by exact stream fingerprint, document ID, and token position; align by a shared token-ID manifest before calculating joint statistics. A mismatched layer is refused, not silently intersected; independent row shuffles destroy the joint evidence even if marginals still match. The same pinned dense forward can supply both candidate masks without another model load. This is an executable synthetic control, not pretrained-model evidence.
+
+```js
+const assert=(v,m)=>{if(!v)throw Error(m)};
+const ids=['A:1','A:2','B:1','B:2'];
+const layer=(a,keys=ids)=>new Map(keys.map((k,i)=>[k,a[i]]));
+function score(all){
+  const first=all[0];
+  assert(all.every(x=>x.size===first.size&&[...first.keys()].every(k=>x.has(k))),"unmatched token identities");
+  const rows=[...first.keys()].map(k=>all.map(x=>x.get(k)));
+  assert(rows.flat().every(q=>Number.isFinite(q)&&q>=0&&q<=1),"invalid mass");
+  return {layerMeans:all.map(x=>[...x.values()].reduce((a,b)=>a+b,0)/x.size),
+    layerZeros:all.map(x=>[...x.values()].filter(v=>v===0).length),
+    anyZero:rows.filter(r=>r.includes(0)).length, bothZero:rows.filter(r=>r.every(q=>q===0)).length};
+}
+const routes=[[[4,5],[2,3],[0,1],[0,2]],[[2,3],[4,5],[0,2],[0,1]]];
+const retention=(routes,keep)=>routes.map(r=>layer(r.map(pair=>pair.filter(e=>keep.has(e)).length/2)));
+const A=retention(routes,new Set([0,1])), B=retention(routes,new Set([2,3]));
+const [base]=A;
+const a=score(A), b=score(B);
+const d=score([layer([1,1,1,1]),layer([1,1,1,1])]);
+assert(JSON.stringify(a)===JSON.stringify(score([base,new Map([...A[1]].reverse())])),"order invariance");
+assert(JSON.stringify(a.layerMeans)===JSON.stringify(b.layerMeans)&&JSON.stringify(a.layerZeros)===JSON.stringify(b.layerZeros),"marginals should tie");
+assert(a.bothZero===2&&b.bothZero===0&&a.anyZero===2&&b.anyZero===4&&d.anyZero===0,"joint contrast");
+let refused=false;try{score([base,layer([0,0,1,1],['A:1','A:2','B:1','C:2'])])}catch(e){refused=e.message==="unmatched token identities"}assert(refused,"missing token must fail");
+console.log(JSON.stringify({a,b,d}));
+```
