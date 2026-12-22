@@ -27,3 +27,43 @@ This is a narrow held topology/operator and entity vocabulary contrast, not a la
 ## Next gate (no training yet)
 
 Run the frozen stock behavioral check before any representation swap: donor terminal and donor relay-readout twin must both naturally be correct, alongside the receiver baseline. Report all pre-filter counts and symmetric eligible donor tetrad counts separately for each role, direction and family. Insufficient eligible strata mean untestable, not negative transfer. Keep complete intervention groups together; never optimize on the reported held family. Require positive pass **and** inverse results alongside score-preserving mask controls, same-value sham, randomized-actual-value donors, and unrelated-slot patch. Do not proceed to training without a genuinely discriminating and populated behavior/causal stage.
+
+
+## 2026-12-22 — Keep the receiver's decision downstream of the splice
+
+Pinned starting head `b5fbd7210df2fbda1e000425624c3536b8bb5334`. The six prior trace-policy jobs still report success, and their archived rescoring remains the result of record. No new model inference or workflow dispatch.
+
+In the current tokenized prompt, Route and Mask precede the splice. A donor patch can therefore bring along an already routed decision, especially if only same-role donor/receiver pairs are used. The next fixture should place the receiver's Route and Mask after the shared relay marker. Freeze one donor intervention and one receiver prefix; score all three suffixes against that exact patch. Cross donor role and mask independently, and use both relay directions. Verify token-identical prefixes and reuse the same resolved patch slot, without reading future suffix tokens or choosing a donor based on suffix correctness. These are proposed fixture changes, not a tokenizer or model result.
+
+The fully crossed symbolic probe below shows why the same-patch trio is worth reporting. A cached routed donor answer gets half the individual cases but cannot solve even one full pass/inverse/mask trio. Conversely, flipping blindly gets all decisive flips but loses every opposite-relay mask hold.
+
+| Control | Decisive flips /48 | Masked holds /24 | Same-relay shams /72 | Complete same-patch trios /48 |
+|---|---:|---:|---:|---:|
+| Execute receiver suffix | 48 | 24 | 72 | 48 |
+| Keep receiver baseline | 0 | 24 | 72 | 24 |
+| Copy donor's routed answer | 24 | 12 | 36 | 0 |
+| Flip whenever relay changes | 48 | 0 | 72 | 24 |
+| Copy donor relay bit | 24 | 12 | 36 | 0 |
+
+Reproduce in Node without a checkpoint:
+
+```js
+const F=(r,m,v)=>r===0?v:r===1?1-v:m;
+const table=Array.from({length:5},()=>[0,0,0,0]);
+for (const p of [0,1]) for (const d of [0,1])
+for (const m of [0,1]) for (const q of [0,1])
+for (const donorRole of [0,1,2]) {
+  const trio=[true,true,true,true,true];
+  for (const role of [0,1,2]) {
+    const y=F(role,m,d), base=F(role,m,p);
+    const col=d===p?2:role===2?1:0;
+    [y,base,F(donorRole,q,d),base^(p!==d),d].forEach((pred,i)=>{
+      table[i][col]+=Number(pred===y); trio[i]&&=pred===y;
+    });
+  }
+  trio.forEach((yes,i)=>{table[i][3]+=Number(yes);});
+}
+console.log(table);
+```
+
+Do not interpret this control as evidence of localization or transfer in GPT-2. A fresh token layout and a stock behavioral gate, with eligible complete trios counted before patching, are still required. If stock behavior supplies no eligible complete trios, report the intervention as untestable rather than treating a patch score as evidence.
