@@ -95,3 +95,60 @@ assert(a.bothZero===2&&b.bothZero===0&&a.anyZero===2&&b.anyZero===4&&d.anyZero==
 let refused=false;try{score([base,layer([0,0,1,1],['A:1','A:2','B:1','C:2'])])}catch(e){refused=e.message==="unmatched token identities"}assert(refused,"missing token must fail");
 console.log(JSON.stringify({a,b,d}));
 ```
+
+## 2026-12-23 — Replacement margin under matched dense exposure
+
+Starting branch head `7940ad55d11c7a48813f5b7c91c67dec13f30236`. The [cancelled same-state 25% run](https://github.com/techrote/GREASON124/actions/runs/49687447923) still has no artifacts. The [calibration archive](https://github.com/techrote/GREASON124/actions/runs/49595292471/artifacts/16907087320) and [cutoff archive](https://github.com/techrote/GREASON124/actions/runs/49591531290/artifacts/16904957433) still exist and are unexpired at inspection. The retained archive format does not contain trained tensors or an aligned held-out full-score trace. No CI or model inference ran this wake.
+
+[The local compactor](https://github.com/techrote/GREASON124/blob/7940ad55d11c7a48813f5b7c91c67dec13f30236/experiments/lfm-moe-reap-order/lfm_hooks.py#L45-L61) slices router weights and optional bias alongside expert tensors and leaves top-k unchanged. Retained mass on the old dense top-k therefore does not describe who fills the vacated slots after physical compaction. In an executed synthetic fixture with dense top-2 [0,1], both masks retain only old expert 0 (toy dense normalized mass 0.73105858). Selecting top-2 from surviving scores instead:
+
+| Mask | Before perturbation | Boundary gap | After +0.02 to lowest surviving competitor |
+|---|---|---:|---|
+| Near [0,2,3] | [0,2] | 0.01 | [0,3] |
+| Far [0,4,5] | [0,4] | 2.00 | [0,4] |
+
+Dense top-2 is unchanged. Renormalizing the old surviving choice incorrectly returns just one expert for both masks. The exact-tie control keeps the entire boundary tie set; no spare candidate yields a null, not a zero gap. Non-tied expert relabeling and invalid input refusals passed. The synthetic replay ran twice with identical results.
+
+**Next cheap falsification:** On the same held-out hidden input rows, capture the actual gate ranking scores before top-k, including any selection bias at the point where it is applied, and retain the dense selected IDs and actual weights separately. Compare candidate re-selection and kth/next allowed score gaps against one observed compact-router forward, mapping compact IDs back to originals and preserving token identities. Report disagreements first; do not substitute a softmax over scores for actual model gates. This is a same-hidden-input diagnostic only. Once compacted routing changes hidden states downstream, dense-forward scores cannot prove downstream route stability, NLL, PPL, application quality or latency. The [REAP authors’ result](https://proceedings.iclr.cc/paper_files/paper/2026/hash/ed93b2b5722acc2341d421b8916404a1-Abstract-Conference.html) is context for the pruning method, not evidence here.
+
+```js
+function runReplacementWitness() {
+ const require=(p,m)=>{if(!p)throw Error(m)};
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ function top(scores,mask,k) {
+  require(Array.isArray(scores)&&scores.length>0&&scores.every(Number.isFinite),"invalid or incomplete score vector");
+  require(Array.isArray(mask)&&new Set(mask).size===mask.length
+   &&mask.every(i=>Number.isInteger(i)&&i>=0&&i<scores.length),"invalid IDs");
+  require(Number.isInteger(k)&&k>=1&&mask.length>=k,"insufficient survivors");
+  const order=[...mask].sort((i,j)=>scores[j]-scores[i]||i-j);
+  const margin=order.length>k?scores[order[k-1]]-scores[order[k]]:null;
+  const boundary=order.filter(i=>scores[i]===scores[order[k-1]]).sort((a,b)=>a-b);
+  return {selected:order.slice(0,k),margin,boundary};
+ }
+ const all=[0,1,2,3,4,5], near=[0,2,3], far=[0,4,5], exactK=[0,2], k=2;
+ const base=[4,3,2,1.99,0,-2], perturbed=[4,3,2,2.01,0,-1.98], tied=[4,3,2,2,0,-2];
+ const ds=top(base,all,k).selected;
+ const retained=(s,m)=>{
+  const dense=top(s,all,k).selected;
+  const weights=dense.map(i=>Math.exp(s[i]-s[dense[0]]));
+  return weights.reduce((a,w,j)=>a+(m.includes(dense[j])?w:0),0)/weights.reduce((a,w)=>a+w,0);
+ };
+ const a=top(base,near,k),b=top(base,far,k),ap=top(perturbed,near,k),bp=top(perturbed,far,k);
+ require(eq(ds,[0,1])&&eq(ds,top(perturbed,all,k).selected),"dense identity");
+ require(retained(base,near)===retained(base,far)&&retained(base,near)===retained(perturbed,near),"equal dense mass");
+ require(ds.filter(i=>near.includes(i)).length===1&&ds.filter(i=>far.includes(i)).length===1,"truncation cannot keep k");
+ require(eq(a.selected,[0,2])&&eq(b.selected,[0,4])&&eq(ap.selected,[0,3])&&eq(bp.selected,[0,4]),"replacement identity");
+ require(Math.abs(a.margin-.01)<1e-12&&b.margin===2,"replacement margins");
+ require(top(base,exactK,k).margin===null,"no runner-up is null");
+ const tie=top(tied,near,k);require(tie.margin===0&&eq(tie.boundary,[2,3]),"exact boundary tie is explicit");
+ const permutation=[4,2,0,5,1,3], permuted=[];
+ for(const i of all) permuted[permutation[i]]=base[i];
+ const lifted=top(permuted,near.map(i=>permutation[i]),k);
+ require(eq(lifted.selected,a.selected.map(i=>permutation[i]))&&lifted.margin===a.margin,"non-tied relabel invariance");
+ for(const bad of [()=>top(base,[0],2),()=>top(base,[0,0],2),()=>top(base,[0,8],2),()=>top([4,NaN],[0,1],1)]){
+  let failed=false;try{bad()}catch{failed=true};require(failed,"invalid input must refuse");
+ }
+ return {dense:ds, retained:retained(base,near),near:[a,ap],far:[b,bp],tie, noRunnerUp:top(base,exactK,k)};
+}
+console.log(JSON.stringify(runReplacementWitness(),null,2));
+```
