@@ -1,0 +1,502 @@
+{
+  "meaning": "unpatched stock behavior, not transfer",
+  "model_id": "openai-community/gpt2@607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "model_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+  "manifest_sha256": "ac3a2ec254be870f104ebaca0bacc3d4bcaa0c79353e76f8c1dd5c66bc3e909c",
+  "prefixes": 128,
+  "receiver_prompts": 768,
+  "donor_readouts": 256,
+  "frozen_pair_geometry": [
+    [
+      "fit/0001/yes/0",
+      "fit/0011/yes/0",
+      1
+    ],
+    [
+      "fit/0010/yes/0",
+      "fit/0111/yes/0",
+      2
+    ],
+    [
+      "fit/1001/yes/0",
+      "fit/1011/yes/0",
+      1
+    ],
+    [
+      "fit/0100/yes/0",
+      "fit/1100/yes/0",
+      1
+    ],
+    [
+      "fit/0101/yes/0",
+      "fit/1101/yes/0",
+      1
+    ],
+    [
+      "fit/0110/yes/0",
+      "fit/1110/yes/0",
+      1
+    ],
+    [
+      "fit/1010/yes/0",
+      "fit/1111/yes/0",
+      2
+    ],
+    [
+      "fit/0001/yes/1",
+      "fit/0011/yes/1",
+      1
+    ],
+    [
+      "fit/0010/yes/1",
+      "fit/0111/yes/1",
+      2
+    ],
+    [
+      "fit/1001/yes/1",
+      "fit/1011/yes/1",
+      1
+    ],
+    [
+      "fit/0100/yes/1",
+      "fit/1100/yes/1",
+      1
+    ],
+    [
+      "fit/0101/yes/1",
+      "fit/1101/yes/1",
+      1
+    ],
+    [
+      "fit/0110/yes/1",
+      "fit/1110/yes/1",
+      1
+    ],
+    [
+      "fit/1010/yes/1",
+      "fit/1111/yes/1",
+      2
+    ],
+    [
+      "fit/0001/no/0",
+      "fit/0011/no/0",
+      1
+    ],
+    [
+      "fit/0010/no/0",
+      "fit/0111/no/0",
+      2
+    ],
+    [
+      "fit/1001/no/0",
+      "fit/1011/no/0",
+      1
+    ],
+    [
+      "fit/0100/no/0",
+      "fit/1100/no/0",
+      1
+    ],
+    [
+      "fit/0101/no/0",
+      "fit/1101/no/0",
+      1
+    ],
+    [
+      "fit/0110/no/0",
+      "fit/1110/no/0",
+      1
+    ],
+    [
+      "fit/1010/no/0",
+      "fit/1111/no/0",
+      2
+    ],
+    [
+      "fit/0001/no/1",
+      "fit/0011/no/1",
+      1
+    ],
+    [
+      "fit/0010/no/1",
+      "fit/0111/no/1",
+      2
+    ],
+    [
+      "fit/1001/no/1",
+      "fit/1011/no/1",
+      1
+    ],
+    [
+      "fit/0100/no/1",
+      "fit/1100/no/1",
+      1
+    ],
+    [
+      "fit/0101/no/1",
+      "fit/1101/no/1",
+      1
+    ],
+    [
+      "fit/0110/no/1",
+      "fit/1110/no/1",
+      1
+    ],
+    [
+      "fit/1010/no/1",
+      "fit/1111/no/1",
+      2
+    ],
+    [
+      "holdout/0000/yes/0",
+      "holdout/0101/yes/0",
+      2
+    ],
+    [
+      "holdout/0001/yes/0",
+      "holdout/0111/yes/0",
+      2
+    ],
+    [
+      "holdout/0010/yes/0",
+      "holdout/1010/yes/0",
+      1
+    ],
+    [
+      "holdout/0011/yes/0",
+      "holdout/1011/yes/0",
+      1
+    ],
+    [
+      "holdout/0100/yes/0",
+      "holdout/0110/yes/0",
+      1
+    ],
+    [
+      "holdout/1000/yes/0",
+      "holdout/1001/yes/0",
+      1
+    ],
+    [
+      "holdout/1100/yes/0",
+      "holdout/1101/yes/0",
+      1
+    ],
+    [
+      "holdout/0000/yes/1",
+      "holdout/0101/yes/1",
+      2
+    ],
+    [
+      "holdout/0001/yes/1",
+      "holdout/0111/yes/1",
+      2
+    ],
+    [
+      "holdout/0010/yes/1",
+      "holdout/1010/yes/1",
+      1
+    ],
+    [
+      "holdout/0011/yes/1",
+      "holdout/1011/yes/1",
+      1
+    ],
+    [
+      "holdout/0100/yes/1",
+      "holdout/0110/yes/1",
+      1
+    ],
+    [
+      "holdout/1000/yes/1",
+      "holdout/1001/yes/1",
+      1
+    ],
+    [
+      "holdout/1100/yes/1",
+      "holdout/1101/yes/1",
+      1
+    ],
+    [
+      "holdout/0000/no/0",
+      "holdout/0101/no/0",
+      2
+    ],
+    [
+      "holdout/0001/no/0",
+      "holdout/0111/no/0",
+      2
+    ],
+    [
+      "holdout/0010/no/0",
+      "holdout/1010/no/0",
+      1
+    ],
+    [
+      "holdout/0011/no/0",
+      "holdout/1011/no/0",
+      1
+    ],
+    [
+      "holdout/0100/no/0",
+      "holdout/0110/no/0",
+      1
+    ],
+    [
+      "holdout/1000/no/0",
+      "holdout/1001/no/0",
+      1
+    ],
+    [
+      "holdout/1100/no/0",
+      "holdout/1101/no/0",
+      1
+    ],
+    [
+      "holdout/0000/no/1",
+      "holdout/0101/no/1",
+      2
+    ],
+    [
+      "holdout/0001/no/1",
+      "holdout/0111/no/1",
+      2
+    ],
+    [
+      "holdout/0010/no/1",
+      "holdout/1010/no/1",
+      1
+    ],
+    [
+      "holdout/0011/no/1",
+      "holdout/1011/no/1",
+      1
+    ],
+    [
+      "holdout/0100/no/1",
+      "holdout/0110/no/1",
+      1
+    ],
+    [
+      "holdout/1000/no/1",
+      "holdout/1001/no/1",
+      1
+    ],
+    [
+      "holdout/1100/no/1",
+      "holdout/1101/no/1",
+      1
+    ]
+  ],
+  "unpaired_prefixes": 16,
+  "strata": [
+    {
+      "family": "fit",
+      "hint": "yes",
+      "independent": 0,
+      "receiver_polarity": 0,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "fit",
+      "hint": "yes",
+      "independent": 0,
+      "receiver_polarity": 1,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "fit",
+      "hint": "yes",
+      "independent": 1,
+      "receiver_polarity": 0,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "fit",
+      "hint": "yes",
+      "independent": 1,
+      "receiver_polarity": 1,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 7,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "fit",
+      "hint": "no",
+      "independent": 0,
+      "receiver_polarity": 0,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "fit",
+      "hint": "no",
+      "independent": 0,
+      "receiver_polarity": 1,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "fit",
+      "hint": "no",
+      "independent": 1,
+      "receiver_polarity": 0,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "fit",
+      "hint": "no",
+      "independent": 1,
+      "receiver_polarity": 1,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 7,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "yes",
+      "independent": 0,
+      "receiver_polarity": 0,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "yes",
+      "independent": 0,
+      "receiver_polarity": 1,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "yes",
+      "independent": 1,
+      "receiver_polarity": 0,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "yes",
+      "independent": 1,
+      "receiver_polarity": 1,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 9,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "no",
+      "independent": 0,
+      "receiver_polarity": 0,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "no",
+      "independent": 0,
+      "receiver_polarity": 1,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "no",
+      "independent": 1,
+      "receiver_polarity": 0,
+      "prefixes": 7,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 0,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    },
+    {
+      "family": "holdout",
+      "hint": "no",
+      "independent": 1,
+      "receiver_polarity": 1,
+      "prefixes": 9,
+      "fixed_pairs": 7,
+      "receivers_complete": 0,
+      "donors_both_correct": 9,
+      "ties": 0,
+      "eligible_directional_pairs": 0,
+      "eligible_in_both_directions": 0
+    }
+  ]
+}
